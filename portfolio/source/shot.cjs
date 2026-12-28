@@ -1,2 +1,2 @@
 const {chromium}=require(require('child_process').execSync('npm root -g').toString().trim()+"/playwright");
-(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1600,height:1200},deviceScaleFactor:1.5});await p.goto('file:///home/claude/g/pf/poster.html');await p.waitForTimeout(1500);await p.screenshot({path:'/home/claude/g/pf/p.png',fullPage:true});await b.close()})()
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1600,height:1200},deviceScaleFactor:1.5});await p.goto('file:///home/claude/g/pf/poster2.html');await p.waitForTimeout(1500);await p.screenshot({path:'/home/claude/g/pf/p.png',fullPage:true});await b.close()})()
