@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<title>روند — کاشی‌های شش‌ضلعی</title>
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#121011}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+@keyframes grow{from{transform:scale(1)}to{transform:scale(16)}}
+@keyframes shrink{from{transform:scale(16)}to{transform:scale(1)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+@keyframes glow{0%,100%{opacity:0.55}50%{opacity:1}}
+.grow{animation:grow 0.6s cubic-bezier(0.7,0,0.2,1) both}
+.shrink{animation:shrink 0.5s cubic-bezier(0.6,0,0.3,1) both}
+.fin{animation:fadeIn 0.45s 0.38s cubic-bezier(0.2,0.8,0.2,1) both}
+.fout{animation:fadeOut 0.18s ease-in both}
+.glow{animation:glow 2.4s ease-in-out infinite}
+.hx:focus-visible{outline:2px solid #ECE8E0;outline-offset:2px}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; background: #121011; color: #ECE8E0; font-family: 'Vazirmatn', sans-serif; font-size: 13px; position: relative; overflow: hidden">
+
+  <div style="{{wallStyle}}">
+    <sc-for list="{{tiles}}" as="t" hint-placeholder-count="30">
+      <sc-if value="{{t.click}}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="hx" onClick="{{t.open}}" aria-label="{{t.aria}}" style="{{t.outer}}">
+          <div style="{{t.inner}}">
+            <sc-if value="{{t.isStep}}" hint-placeholder-val="{{ false }}">
+              <span style="{{t.numStyle}}">{{t.num}}</span>
+              <span style="font-size: 12px; font-weight: 800; line-height: 1.45; max-width: 86px">{{t.title}}</span>
+              <span style="{{t.subStyle}}">{{t.sub}}</span>
+            </sc-if>
+            <sc-if value="{{t.isProgress}}" hint-placeholder-val="{{ false }}">
+              <span style="font-size: 26px; font-weight: 300; line-height: 1">۴۳<span style="font-size: 12px">٪</span></span>
+              <span style="font-size: 10.5px; color: #BDB8B9">[۴۲] روز تا اجرا</span>
+            </sc-if>
+            <sc-if value="{{t.isUtil}}" hint-placeholder-val="{{ false }}">
+              <span style="font-size: 18px; font-weight: 300; line-height: 1">{{t.glyph}}</span>
+              <span style="font-size: 11.5px; font-weight: 700">{{t.title}}</span>
+              <span style="font-size: 10px; color: #A8A2A3; max-width: 80px; line-height: 1.5">{{t.sub}}</span>
+            </sc-if>
+            <sc-if value="{{t.isDest}}" hint-placeholder-val="{{ false }}">
+              <span class="glow" style="width: 34px; height: 34px; border-radius: 50%; background: {{accent}}"></span>
+              <span style="font-size: 11.5px; font-weight: 800">اجرای اصلی</span>
+              <span style="font-size: 10px; color: #A8A2A3">[تاریخ رویداد]</span>
+            </sc-if>
+          </div>
+        </button>
+      </sc-if>
+      <sc-if value="{{t.plain}}" hint-placeholder-val="{{ true }}">
+        <div aria-hidden="true" style="{{t.outer}}">
+          <div style="{{t.inner}}">
+            <sc-if value="{{t.isLogo}}" hint-placeholder-val="{{ false }}">
+              <img src="/_blob/707e517eb921b0f1b55fb9cd4df9447a" alt="" style="width: 70px; height: auto">
+            </sc-if>
+            <sc-if value="{{t.isQuote}}" hint-placeholder-val="{{ false }}">
+              <span style="font-size: 10.5px; line-height: 1.8; color: #8E8789; max-width: 84px">دانش شما، میراث سازمان است</span>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+    <div aria-hidden="true" class="{{growClass}}" style="{{growStyle}}"></div>
+  </sc-if>
+
+  <sc-if value="{{showPanel}}" hint-placeholder-val="{{ false }}">
+    <section aria-label="{{p.title}}" class="{{panelClass}}" style="{{p.wrap}}">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <button type="button" onClick="{{close}}" style="{{p.backStyle}}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path></svg>
+          همهٔ کاشی‌ها
+        </button>
+        <span style="{{p.mutedStyle}}">{{p.eyebrow}}</span>
+      </div>
+
+      <sc-if value="{{p.isStep}}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top: 42px; display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 76px; font-weight: 300; line-height: 1; letter-spacing: -2px">{{p.num}}</span>
+          <h2 style="margin: 6px 0 0; font-size: 26px; font-weight: 800; line-height: 1.4">{{p.title}}</h2>
+          <span style="{{p.chipStyle}}">{{p.sub}}</span>
+          <p style="margin: 10px 0 0; font-size: 13.5px; line-height: 2.1; max-width: 330px">{{p.desc}}</p>
+        </div>
+
+        <div style="margin-top: 26px; display: flex; flex-direction: column; gap: 10px">
+          <span style="{{p.mutedStyle}}">معیارهای تأیید · {{p.grade}}</span>
+          <div style="display: flex; gap: 6px">
+            <sc-for list="{{p.crit}}" as="c" hint-placeholder-count="4">
+              <svg aria-hidden="true" width="26" height="30" viewBox="0 0 26 30"><path d="M13 1.5l11 6.25v12.5L13 26.5 2 20.25V7.75z" fill="{{c.fill}}" stroke="{{c.stroke}}" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="{{p.tipStyle}}">
+          <span style="{{p.mutedStyle}}">نکتهٔ مربی</span>
+          <p style="margin: 6px 0 0; font-size: 17px; font-weight: 800; line-height: 1.9">{{p.tip}}</p>
+        </div>
+
+        <div style="margin-top: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 22px">
+          <a href="#" style="{{p.primaryStyle}}">درس‌ها و تمرین</a>
+          <a href="#" style="{{p.secondaryStyle}}">درخواست جلسه</a>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{p.isOther}}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 60px; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 28px; font-weight: 800">{{p.title}}</h2>
+          <p style="margin: 0; font-size: 13.5px; line-height: 2.1; max-width: 320px">{{p.desc}}</p>
+        </div>
+      </sc-if>
+    </section>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E31E24","options":["#E31E24","#D7261E","#C81A20"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: null, phase: 'idle' };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#E31E24';
+    const R = 64, W = Math.sqrt(3) * R, H = 2 * R, gap = 6;
+    const hs = W + gap, vs = 1.5 * R + gap * 0.866;
+    const HEX = 'polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%)';
+    const PAPER = '#ECE8E0', INK = '#121011';
+    const steps = {
+      s1: { num: '۰۱', title: 'تصویب ایده', st: 'on', sub: 'تأیید شد', done: 4, total: 4,
+        desc: 'ایده‌ای که از تجربهٔ شما برمی‌آید و ارزش انتقال به همکاران را دارد، در یک جمله تعریف و تأیید می‌شود.',
+        tip: 'اگر ایده در یک جمله بیان نشود، هنوز آمادهٔ صحنه نیست.' },
+      s2: { num: '۰۲', title: 'روایت نهایی', st: 'on', sub: 'تأیید شد', done: 5, total: 5,
+        desc: 'ساختار داستان شکل می‌گیرد: آغاز، گره، تجربه و درسی که پس از ارائه در ذهن می‌ماند.',
+        tip: 'هر جمله‌ای که حذفش به داستان آسیبی نمی‌زند، حذف شود.' },
+      s3: { num: '۰۳', title: 'طراحی فایل ارائه', st: 'mid', sub: 'هم‌زمان · ۲ از ۳', done: 2, total: 3,
+        desc: 'محتوای سه پردهٔ صحنه آماده می‌شود؛ هر تصویر یا عدد باید سخن شما را قوی‌تر کند، نه تکرارش.',
+        tip: 'هر اسلاید، فقط یک پیام: یک عدد، یک تصویر یا یک جمله.' },
+      s4: { num: '۰۴', title: 'زبان بدن', st: 'on', sub: 'هم‌زمان · تأیید شد', done: 3, total: 3,
+        desc: 'حرکت‌های اضافه کنار می‌روند و حرکت‌هایی که معنا می‌سازند، تثبیت می‌شوند.',
+        tip: 'برای هر ایده، یک حرکت. حرکت اضافه، توجه را پخش می‌کند.' },
+      s5: { num: '۰۵', title: 'صدا و لحن', st: 'cur', sub: 'هم‌زمان · اکنون · ۲ از ۴', done: 2, total: 4,
+        desc: 'سرعت، مکث و رسایی صدا تنظیم می‌شود تا سخن بدون تلاش به ردیف آخر سالن برسد.',
+        tip: 'پیش از عدد کلیدی، دو ثانیه سکوت کامل.' },
+      s6: { num: '۰۶', title: 'تسلط و مدیریت اضطراب', st: 'off', sub: 'پس از سه مسیر', done: 0, total: 4,
+        desc: 'آمادگی ذهنی و بدنی برای لحظهٔ ورود به صحنه؛ تا اضطراب به تمرکز تبدیل شود.',
+        tip: 'اضطراب حذف نمی‌شود؛ مهار می‌شود. تنفس پیش از ورود، نخستین ابزار است.' },
+      s7: { num: '۰۷', title: 'اجرای کامل نهایی', st: 'off', sub: 'گام پایانی', done: 0, total: 3,
+        desc: 'اجرای کامل ارائه با زمان، فایل‌ها و صحنهٔ واقعی؛ آخرین بازبینی پیش از رویداد.',
+        tip: 'آغاز و پایان ارائه باید به هم برسند.' }
+    };
+    const utils = {
+      profile: { glyph: 'س', title: 'نمایه', sub: '[نام]', desc: 'اطلاعات شما، ارائهٔ شما و کارنامهٔ مسیر.' },
+      session: { glyph: '۲۰', title: 'جلسهٔ بعدی', sub: 'سه‌شنبه ۱۸:۰۰', desc: 'صدا و لحن · بازبینی پردهٔ میانی. ورود از طریق Google Meet.' },
+      lessons: { glyph: '۱۹', title: 'درسنامه‌ها', sub: '۵ درس تازه', desc: 'درسنامه‌های کوتاه هر مرحله، به انتخاب مربی برای شما.' },
+      studio: { glyph: '۳', title: 'استودیو', sub: 'گفت‌وگو و فایل‌ها', desc: 'گفت‌وگو با مربی، جلسات و بازبینی فایل‌های سه پردهٔ صحنه.' },
+      archive: { glyph: '۴', title: 'آرشیو', sub: 'دوره‌های پیشین', desc: 'ارائه‌های چهار دورهٔ پیشین GTEK.' },
+      dest: { title: 'اجرای اصلی', desc: 'پنجمین GTEK · [تاریخ رویداد] · [سالن]. پس از تأیید هر هفت مرحله، صحنه از آنِ شماست.' }
+    };
+    const map = {
+      '0,1': 'profile', '0,2': 'progress', '0,3': 'logo',
+      '1,1': 's2', '1,2': 's1',
+      '2,1': 's5', '2,2': 's4', '2,3': 's3',
+      '3,1': 's7', '3,2': 's6',
+      '4,1': 'lessons', '4,2': 'dest', '4,3': 'session',
+      '5,1': 'archive', '5,2': 'studio',
+      '6,2': 'quote'
+    };
+    const look = (key) => {
+      const s = steps[key];
+      if (s) {
+        if (s.st === 'on') return { ring: PAPER, bg: PAPER, fg: INK };
+        if (s.st === 'cur') return { ring: accent, bg: accent, fg: '#FFFFFF' };
+        if (s.st === 'mid') return { ring: accent, bg: '#1E1B1C', fg: PAPER };
+        return { ring: '#3A3536', bg: '#1A1718', fg: '#BDB8B9' };
+      }
+      if (key === 'dest') return { ring: '#3A3536', bg: '#1E1B1C', fg: PAPER };
+      if (utils[key] || key === 'progress') return { ring: '#2A2627', bg: '#242021', fg: PAPER };
+      return { ring: '#1B1819', bg: '#161314', fg: PAPER };
+    };
+    const tiles = [];
+    for (let r = 0; r < 9; r++) {
+      const odd = r % 2 === 1;
+      const cols = odd ? [-1.5, -0.5, 0.5, 1.5] : [-2, -1, 0, 1, 2];
+      const y = 64 + r * vs;
+      cols.forEach((k, ci) => {
+        const x = 195 + k * hs;
+        const idx = odd ? ci : ci;
+        const key = map[r + ',' + idx] || 'deco';
+        const L = look(key);
+        const s = steps[key];
+        const u = utils[key];
+        const clickable = !!(s || u);
+        const left = x - W / 2, top = y - H / 2;
+        const outer = 'position: absolute; left: ' + left.toFixed(1) + 'px; top: ' + top.toFixed(1) + 'px; width: ' + W.toFixed(1) + 'px; height: ' + H + 'px; clip-path: ' + HEX + '; background: ' + L.ring + '; border: none; padding: 0; color: ' + L.fg;
+        const inner = 'position: absolute; inset: ' + (s && s.st === 'mid' ? 2.5 : 1.5) + 'px; clip-path: ' + HEX + '; background: ' + L.bg + '; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; color: ' + L.fg;
+        tiles.push({
+          outer, inner, click: clickable, plain: !clickable,
+          isStep: !!s, isUtil: !!(u && key !== 'dest'), isDest: key === 'dest', isLogo: key === 'logo', isQuote: key === 'quote', isProgress: false,
+          num: s ? s.num : '', title: s ? s.title : (u ? u.title : ''), sub: s ? s.sub : (u ? u.sub : ''), glyph: u ? u.glyph : '',
+          aria: s ? (s.title + '، ' + s.sub) : (u ? u.title : ''),
+          numStyle: 'font-size: 10.5px; font-weight: 700; letter-spacing: 1px; opacity: 0.75',
+          subStyle: 'font-size: 9.5px; max-width: 84px; line-height: 1.4; opacity: 0.8',
+          open: () => this.setState({ sel: { key, left, top }, phase: 'open' })
+        });
+        if (key === 'progress') {
+          const t = tiles[tiles.length - 1];
+          t.plain = false; t.click = true; t.isProgress = true; t.isUtil = false;
+          t.aria = 'پیشرفت: ۴۳ درصد';
+          t.open = () => this.setState({ sel: { key: 'progressPanel', left, top }, phase: 'open' });
+        }
+      });
+    }
+    const sel = this.state.sel;
+    const hasSel = !!sel;
+    const phase = this.state.phase;
+    let p = { isStep: false, isOther: false, title: '', eyebrow: '', num: '', sub: '', desc: '', tip: '', grade: '', crit: [], wrap: '', backStyle: '', mutedStyle: '', chipStyle: '', tipStyle: '', primaryStyle: '', secondaryStyle: '' };
+    let growStyle = '';
+    if (hasSel) {
+      const key = sel.key === 'progressPanel' ? 'progress' : sel.key;
+      const L = look(key);
+      growStyle = 'position: absolute; left: ' + sel.left.toFixed(1) + 'px; top: ' + sel.top.toFixed(1) + 'px; width: ' + W.toFixed(1) + 'px; height: ' + H + 'px; clip-path: ' + HEX + '; background: ' + L.bg + '; transform-origin: center';
+      const fg = L.fg === '#BDB8B9' ? PAPER : L.fg;
+      const muted = fg === INK ? '#5E595A' : (L.bg === accent ? 'rgba(255,255,255,0.78)' : '#A8A2A3');
+      const line = fg === INK ? 'rgba(18,16,17,0.18)' : 'rgba(236,232,224,0.22)';
+      p.wrap = 'position: absolute; inset: 0; box-sizing: border-box; padding: 20px 22px 26px; display: flex; flex-direction: column; color: ' + fg;
+      p.backStyle = 'min-height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid ' + line + '; background: transparent; color: ' + fg + '; font-size: 12px; display: flex; align-items: center; gap: 6px';
+      p.mutedStyle = 'font-size: 11px; letter-spacing: 0.5px; color: ' + muted;
+      const s = steps[key];
+      if (s) {
+        p.isStep = true; p.title = s.title; p.num = s.num; p.sub = s.sub; p.desc = s.desc; p.tip = s.tip;
+        p.eyebrow = 'مرحلهٔ ' + s.num + ' از ۷';
+        p.grade = ['۰','۱','۲','۳','۴','۵'][s.done] + ' از ' + ['۰','۱','۲','۳','۴','۵'][s.total];
+        const on = L.bg === accent ? '#FFFFFF' : (fg === INK ? INK : accent);
+        p.crit = Array.from({ length: s.total }, (_, i) => ({ fill: i < s.done ? on : 'none', stroke: i < s.done ? on : line }));
+        p.chipStyle = 'align-self: flex-start; padding: 3px 12px; border-radius: 999px; border: 1px solid ' + line + '; font-size: 11.5px; font-weight: 700';
+        p.tipStyle = 'margin-top: 26px; padding-top: 16px; border-top: 1px solid ' + line;
+        p.primaryStyle = 'min-height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; background: ' + fg + '; color: ' + L.bg;
+        p.secondaryStyle = 'min-height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; border: 1px solid ' + line + '; color: ' + fg;
+      } else {
+        p.isOther = true;
+        const u = utils[key];
+        p.title = key === 'progress' ? 'پیشرفت شما' : u.title;
+        p.desc = key === 'progress' ? '۳ مرحله از ۷ تأیید شده است و دو مرحله در جریان است. [۴۲] روز تا اجرای اصلی باقی است.' : u.desc;
+        p.eyebrow = 'پنجمین GTEK';
+      }
+    }
+    const open = hasSel && phase === 'open';
+    const wallStyle = 'position: absolute; inset: 0; transition: transform 0.5s cubic-bezier(0.6,0,0.2,1), opacity 0.5s, filter 0.5s; transform-origin: center; ' + (open ? 'transform: scale(0.92); opacity: 0.25; filter: blur(2px)' : 'transform: none; opacity: 1; filter: none');
+    return {
+      accent, tiles, hasSel, p, growStyle, wallStyle,
+      growClass: phase === 'closing' ? 'shrink' : 'grow',
+      showPanel: hasSel && phase === 'open',
+      panelClass: 'fin',
+      close: () => {
+        this.setState({ phase: 'closing' });
+        setTimeout(() => this.setState({ sel: null, phase: 'idle' }), 520);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

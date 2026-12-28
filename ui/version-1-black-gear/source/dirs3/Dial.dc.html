@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<title>مهارت‌ها · جهت ج: چرخ‌دنده</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#121011}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.3}}
+.live{animation:breathe 2.4s ease-in-out infinite}
+.wheel{transition:transform 900ms cubic-bezier(.2,0,0,1),opacity 600ms cubic-bezier(.2,0,0,1)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #121011; color: #F2EFEF; font-family: 'Vazirmatn', sans-serif">
+
+  <header style="position: absolute; top: 0; left: 0; right: 0; padding: 24px 16px 0; display: flex; align-items: center; gap: 12px; z-index: 3">
+    <button aria-label="بازگشت" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: 1px solid #2F2A2C; background: transparent; color: #F2EFEF; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+    </button>
+    <div style="display: flex; flex-direction: column; gap: 0">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #8F8789" dir="ltr">SKILLS · 06</span>
+      <h1 style="margin: 0; font-size: 28px; font-weight: 800; line-height: 1.4">مهارت‌ها</h1>
+      <span style="font-size: 14px; color: #B5AEAF">{{summary}}</span>
+    </div>
+  </header>
+
+  <div class="wheel" style="{{wheelStyle}}">
+    <svg style="position: absolute; left: 0; top: 0" width="440" height="440" viewBox="0 0 440 440" aria-hidden="true">
+      <path d="{{gearD}}" fill="none" stroke="#4A4446" stroke-width="1"></path>
+      <circle cx="220" cy="220" r="150" fill="none" stroke="#2F2A2C" stroke-width="1" stroke-dasharray="2 6"></circle>
+      <circle cx="220" cy="220" r="44" fill="none" stroke="#2F2A2C" stroke-width="1"></circle>
+    </svg>
+    <sc-for list="{{skills}}" as="s" hint-placeholder-count="6">
+      <div class="wheel" style="{{s.pos}}">
+        <button onClick="{{s.pick}}" aria-label="{{s.name}}" aria-pressed="{{s.isSel}}" style="{{s.btn}}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.d}}"></path></svg>
+          <sc-if value="{{s.hasDot}}" hint-placeholder-val="{{ true }}">
+            <span class="{{s.dotClass}}" style="{{s.dot}}"></span>
+          </sc-if>
+        </button>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="position: absolute; left: 16px; top: 268px; width: 226px; display: flex; flex-direction: column; gap: 0">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; color: #8F8789" dir="ltr">{{sel.code}}</span>
+    <span style="font-size: 36px; font-weight: 800; line-height: 1.5">{{sel.name}}</span>
+    <span style="{{sel.statusStyle}}">{{sel.status}}</span>
+  </div>
+  <div style="position: absolute; left: 16px; top: 380px; width: 230px; height: 1px; background: #4A4446" aria-hidden="true"></div>
+  <div style="position: absolute; left: 246px; top: 374px; width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 9px solid #E31E24" aria-hidden="true"></div>
+
+  <div style="position: absolute; left: 16px; top: 396px; display: flex; gap: 8px" dir="ltr">
+    <button onClick="{{prev}}" aria-label="مهارت قبلی" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2F2A2C; background: transparent; color: #B5AEAF; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>
+    </button>
+    <button onClick="{{next}}" aria-label="مهارت بعدی" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2F2A2C; background: transparent; color: #B5AEAF; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+    </button>
+  </div>
+  <span style="position: absolute; left: 16px; top: 460px; width: 200px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; line-height: 1.8; color: #8F8789; text-align: left" dir="ltr">GOLGOHAR TECHNOLOGY ENGINEERING KNOWLEDGE</span>
+
+  <section aria-label="جزئیات مهارت" style="position: absolute; left: 16px; right: 16px; bottom: 16px; padding-top: 20px; border-top: 1px solid #2F2A2C; display: flex; flex-direction: column; gap: 12px; background: #121011">
+    <p style="margin: 0; font-size: 16px; line-height: 1.9; color: #F2EFEF">{{sel.purpose}}</p>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; gap: 4px">
+        <sc-for list="{{sel.segs}}" as="g" hint-placeholder-count="5">
+          <div style="{{g.style}}"></div>
+        </sc-for>
+      </div>
+      <span style="font-size: 12px; color: #B5AEAF">{{sel.criteria}}</span>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <button style="flex: 1; height: 48px; border-radius: 10px; border: none; background: #E31E24; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{sel.cta}}</button>
+      <button style="height: 48px; padding: 0 16px; border-radius: 10px; border: 1px solid #4A4446; background: transparent; color: #F2EFEF; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">درسنامه</button>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 2, rot: 60 }; }
+  go(i) {
+    const n = 6;
+    let d = (((i - this.state.sel) % n) + n) % n;
+    if (d > 3) d -= n;
+    this.setState({ sel: i, rot: this.state.rot + d * 30 });
+  }
+  renderVals() {
+    const fa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    const data = [
+      ['ایده', 'IDEA', 'یک تجربهٔ واقعی که فقط شما از آن خبر دارید، به یک جمله تبدیل می‌شود.', 4, 4, 'M7 4l7-1 6 6-2 9-8 3-6-6zM14 3l-2 8 6 7M12 11l-8 1'],
+      ['روایت', 'NARRATIVE', 'ترتیب گفتن؛ از کجا شروع کنید تا سالن تا آخر با شما بماند.', 5, 5, 'M3 18c4 0 4-12 9-12s5 12 9 12M18 15l3 3-3 3'],
+      ['اسلاید', 'SLIDES', 'هر اسلاید یک فکر. تصویر حرف می‌زند، متن فقط کمک می‌کند.', 2, 5, 'M3 5h18v12H3zM12 17v4M8 21h8M7 13l3-3 3 2 4-4'],
+      ['بدن', 'BODY', 'جای ایستادن، دست‌ها و نگاه؛ بدن پیش از کلمه حرف می‌زند.', 1, 4, 'M14.5 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M12 9v6M8 11l4-2 4 2M9 21l3-6 3 6'],
+      ['صدا', 'VOICE', 'سرعت، مکث و بلندی؛ صدایی که تا ردیف آخر برسد.', 0, 4, 'M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2'],
+      ['تسلط', 'COMPOSURE', 'اضطراب را حذف نمی‌کنیم؛ یاد می‌گیریم با آن روی صحنه بایستیم.', 0, 3, 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0']
+    ];
+    const cur = data.findIndex((x) => x[3] < x[4]);
+    const { sel, rot } = this.state;
+    const c = 220, r = 150;
+    const N = 36, ro = 196, ri = 184, st = 2 * Math.PI / N;
+    let gearD = '';
+    for (let k = 0; k < N; k++) {
+      const a = k * st;
+      [[ri, a], [ro, a + st * 0.18], [ro, a + st * 0.48], [ri, a + st * 0.66]].forEach((p, j) => {
+        gearD += ((k === 0 && j === 0) ? 'M' : 'L') + (c + p[0] * Math.cos(p[1])).toFixed(1) + ' ' + (c + p[0] * Math.sin(p[1])).toFixed(1);
+      });
+    }
+    gearD += 'Z';
+    const skills = data.map((x, i) => {
+      const a = (180 - i * 30) * Math.PI / 180;
+      const px = Math.round(c + r * Math.cos(a)), py = Math.round(c + r * Math.sin(a));
+      const isSel = i === sel, done = x[3] === x[4], isCur = i === cur;
+      const dist = Math.min(Math.abs(i - sel), 6 - Math.abs(i - sel));
+      const op = [1, 0.7, 0.4, 0.2][dist];
+      return {
+        name: x[0], d: x[5], isSel,
+        pick: () => this.go(i),
+        pos: 'position: absolute; left: ' + px + 'px; top: ' + py + 'px; transform: translate(-50%, -50%) rotate(' + (-rot) + 'deg); opacity: ' + op,
+        btn: 'position: relative; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; transition: all 400ms cubic-bezier(.2,0,0,1); background: #121011; border: 1px solid ' + (isSel ? '#FF6B6F' : '#4A4446') + '; box-shadow: ' + (isSel ? '0 0 0 6px rgba(227,30,36,0.12), 0 0 28px rgba(227,30,36,0.5)' : 'none') + '; color: ' + (isSel ? '#FFFFFF' : (done ? '#F2B544' : '#B5AEAF')),
+        hasDot: done || isCur,
+        dotClass: isCur ? 'live' : '',
+        dot: 'position: absolute; top: 2px; right: 2px; width: 8px; height: 8px; border-radius: 50%; background: ' + (isCur ? '#E31E24; box-shadow: 0 0 8px rgba(227,30,36,0.9)' : '#F2B544')
+      };
+    });
+    const x = data[sel], done = x[3] === x[4], isCur = sel === cur;
+    const sc = done ? '#F2B544' : (isCur ? '#FF6B6F' : '#8F8789');
+    const segs = Array.from({ length: x[4] }, (_, k) => ({ style: 'flex: 1; height: 6px; border-radius: 3px; background: ' + (k < x[3] ? '#F2B544' : '#2F2A2C') }));
+    const nDone = data.filter((y) => y[3] === y[4]).length;
+    return {
+      skills, gearD,
+      wheelStyle: 'position: absolute; left: 220px; top: 160px; width: 440px; height: 440px; transform: rotate(' + rot + 'deg)',
+      prev: () => this.go((sel + 5) % 6),
+      next: () => this.go((sel + 1) % 6),
+      summary: fa(nDone) + ' کامل · ۱ در جریان · ' + fa(data.length - nDone - 1) + ' پیش رو',
+      sel: {
+        name: x[0], purpose: x[2], segs,
+        status: done ? 'کامل' : (isCur ? 'در جریان' : 'پیش رو'),
+        statusStyle: 'font-size: 14px; font-weight: 700; color: ' + sc,
+        code: '0' + (sel + 1) + ' / 06 · ' + x[1],
+        criteria: fa(x[3]) + ' از ' + fa(x[4]) + ' معیار تأیید شده',
+        cta: done ? 'مرور دوباره' : (isCur ? 'ادامهٔ تمرین' : 'شروع')
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

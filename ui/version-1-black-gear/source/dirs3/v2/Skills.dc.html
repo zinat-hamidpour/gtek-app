@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<title>مهارت‌ها · ترکیب نهایی</title>
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0B0A}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.3}}
+.live{animation:breathe 2.4s ease-in-out infinite}
+@keyframes flick{0%{opacity:.3}18%{opacity:1}26%{opacity:.6}40%,100%{opacity:1}}
+.cone{transition:transform 700ms cubic-bezier(.2,0,0,1),height 700ms cubic-bezier(.2,0,0,1);animation:flick 900ms cubic-bezier(.2,0,0,1) 1}
+@keyframes ball{0%,100%{opacity:1}50%{opacity:.65}}
+.ball{animation:ball 3.2s ease-in-out infinite}
+@keyframes draw{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.draw{stroke-dasharray:600;animation:draw 1400ms cubic-bezier(.2,0,0,1) 1 both}
+.tile{transition:transform 300ms cubic-bezier(.2,0,0,1),box-shadow 400ms cubic-bezier(.2,0,0,1),border-color 400ms}
+.tile:active{transform:scale(.94)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: radial-gradient(ellipse 120% 60% at 50% 18%, #1E1512 0%, #0E0B0A 60%); color: #F4EFEA; font-family: 'Vazirmatn', sans-serif">
+
+  <header style="position: absolute; top: 0; left: 0; right: 0; padding: 24px 16px 0; display: flex; align-items: center; gap: 12px; z-index: 3">
+    <button aria-label="بازگشت" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.10); background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #F4EFEA; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+    </button>
+    <div style="display: flex; flex-direction: column; gap: 0; flex: 1">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: {{accent}}" dir="ltr">SKILLS · 06</span>
+      <h1 style="margin: 0; font-size: 28px; font-weight: 800; line-height: 1.4">مهارت‌ها</h1>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0">
+      <span style="font-size: 24px; font-weight: 800; line-height: 1.3">{{readiness}}</span>
+      <span style="font-size: 12px; color: #B9AEA6">آمادگی</span>
+    </div>
+  </header>
+
+  <div style="position: absolute; top: 120px; left: 0; width: 390px; height: 420px" aria-label="صحنهٔ مهارت‌ها">
+    <div style="position: absolute; top: 0; left: 40px; right: 40px; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.14), rgba(255,255,255,0))" aria-hidden="true"></div>
+    <div class="cone" style="{{coneStyle}}" aria-hidden="true"></div>
+    <div style="position: absolute; top: 0; left: 177px; width: 36px; height: 14px; box-sizing: border-box; border-radius: 0 0 12px 12px; background: linear-gradient(180deg, #2A221F, #171311); border: 1px solid rgba(255,255,255,0.12)" aria-hidden="true"></div>
+    <div style="position: absolute; top: 12px; left: 186px; width: 18px; height: 2px; border-radius: 1px; background: #FF8A8D; box-shadow: 0 0 12px 3px rgba(255,59,63,0.85)" aria-hidden="true"></div>
+
+    <svg style="position: absolute; left: 0; top: 0" width="390" height="420" viewBox="0 0 390 420" fill="none" aria-hidden="true">
+      <path d="{{arcRest}}" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"></path>
+      <path class="draw" d="{{arcDone}}" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" style="{{arcGlow}}"></path>
+    </svg>
+    <div class="ball" style="{{ballStyle}}" aria-hidden="true"></div>
+
+    <div style="position: absolute; left: 55px; top: 352px; width: 280px; height: 44px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(227,30,36,0.26), rgba(227,30,36,0) 70%)" aria-hidden="true"></div>
+    <svg style="position: absolute; left: 165px; top: 228px" width="60" height="150" viewBox="0 0 60 150" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="micGlass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"></stop>
+          <stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0.04"></stop>
+          <stop offset="1" stop-color="#E31E24" stop-opacity="0.35"></stop>
+        </linearGradient>
+      </defs>
+      <rect x="18" y="4" width="24" height="42" rx="12" fill="url(#micGlass)" stroke="rgba(255,255,255,0.40)" stroke-width="1"></rect>
+      <path d="M22 16h16M22 23h16M22 30h16" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-linecap="round"></path>
+      <path d="M30 46v96M18 145h24" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"></path>
+    </svg>
+
+    <sc-for list="{{skills}}" as="s" hint-placeholder-count="6">
+      <div style="{{s.pos}}">
+        <div style="{{s.glow}}" aria-hidden="true"></div>
+        <button class="tile" onClick="{{s.pick}}" aria-label="{{s.name}}" aria-pressed="{{s.isSel}}" style="{{s.tile}}">
+          <svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true" style="{{s.iconStyle}}">
+            <defs>
+              <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
+              <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#0E0B0A" stop-opacity="0.95"></stop>
+                <stop offset="0.55" stop-color="#1A1412" stop-opacity="0.6"></stop>
+                <stop offset="1" stop-color="#2A201C" stop-opacity="0.15"></stop>
+              </linearGradient>
+            </defs>
+            <path d="{{s.back}}" fill="{{s.backFill}}" filter="url(#soft)" opacity="0.7"></path>
+            <path d="{{s.back}}" fill="{{s.backFill}}"></path>
+            <path d="{{s.front}}" fill="url(#glass)" stroke="rgba(255,255,255,0.32)" stroke-width="0.8" stroke-linejoin="round"></path>
+            <path d="{{s.detail}}" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <sc-if value="{{s.hasDot}}" hint-placeholder-val="{{ true }}">
+            <span class="{{s.dotClass}}" style="{{s.dot}}"></span>
+          </sc-if>
+        </button>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="position: absolute; left: 30px; bottom: 170px; width: 330px; height: 170px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(227,30,36,0.30), rgba(227,30,36,0) 70%); filter: blur(24px)" aria-hidden="true"></div>
+  <div style="{{amberBlob}}" aria-hidden="true"></div>
+
+  <section aria-label="جزئیات مهارت" style="position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 20px; border-radius: 24px; background: linear-gradient(160deg, rgba(255,255,255,0.09), rgba(255,255,255,0.025) 60%); border: 1px solid rgba(255,255,255,0.12); box-shadow: inset 0 1px 0 rgba(255,255,255,0.10); backdrop-filter: blur(28px) saturate(140%); -webkit-backdrop-filter: blur(28px) saturate(140%); display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+      <span style="{{sel.statusStyle}}">
+        <sc-if value="{{sel.isCur}}" hint-placeholder-val="{{ true }}"><span class="live" style="width: 6px; height: 6px; border-radius: 50%; background: #E31E24; box-shadow: 0 0 8px rgba(227,30,36,0.9)"></span></sc-if>
+        {{sel.status}}
+      </span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; color: #8C817A" dir="ltr">{{sel.code}}</span>
+    </div>
+    <h2 style="margin: 0; font-size: 26px; font-weight: 800; line-height: 1.4">{{sel.name}}</h2>
+    <p style="margin: 0; font-size: 14px; line-height: 1.9; color: #B9AEA6">{{sel.purpose}}</p>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; gap: 4px">
+        <sc-for list="{{sel.segs}}" as="g" hint-placeholder-count="5">
+          <div style="{{g.style}}"></div>
+        </sc-for>
+      </div>
+      <span style="font-size: 12px; color: #B9AEA6">{{sel.criteria}}</span>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <button style="flex: 1; height: 48px; border-radius: 14px; border: none; background: linear-gradient(180deg, #F0353B, #C8141A); box-shadow: 0 8px 24px rgba(227,30,36,0.40), inset 0 1px 0 rgba(255,255,255,0.25); color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{sel.cta}}</button>
+      <button style="height: 48px; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); color: #F4EFEA; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">درسنامه</button>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#EC7C22","options":["#EC7C22","#FF6A1A","#D9A066"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 2 }; }
+  renderVals() {
+    const accent = this.props.accent ?? '#EC7C22';
+    const fa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    const icons = {
+      idea: ['M42 31a11 11 0 1 1-22 0 11 11 0 1 1 22 0', 'M8 17l8-9h14l8 9-15 21z', 'M9 17h28M17 9l6 8 6-8M23 18v17'],
+      narr: ['M22 20h16a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6v5l-6-5h-10a6 6 0 0 1-6-6v-8a6 6 0 0 1 6-6z', 'M12 6h16a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-12l-6 5v-5.3a6 6 0 0 1-4-5.7v-8a6 6 0 0 1 6-6z', 'M14 16h0.01M20 16h0.01M26 16h0.01'],
+      slides: ['M18 16h24a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V19a3 3 0 0 1 3-3z', 'M7 8h24a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z', 'M8 27l7-8 5 5 3-3 6 6M25 14h0.01'],
+      body: ['M44 38c0 3.3-8.9 6-20 6S4 41.3 4 38s8.9-6 20-6 20 2.7 20 6z', 'M24 4a5.5 5.5 0 1 1 0 11 5.5 5.5 0 1 1 0-11zM17 18h14a3 3 0 0 1 3 3l-2 12a3 3 0 0 1-3 2.5H19a3 3 0 0 1-3-2.5l-2-12a3 3 0 0 1 3-3z', 'M21 8.5a3.5 3.5 0 0 1 3-2M24 22v8'],
+      voice: ['M44 30a12 12 0 1 1-24 0 12 12 0 1 1 24 0', 'M14 4h10a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5z', 'M14 11h10M14 16h10M14 21h10M19 28v10M13 42h12'],
+      calm: ['M43 30a13 13 0 1 1-26 0 13 13 0 1 1 26 0', 'M34 20a14 14 0 1 1-28 0 14 14 0 1 1 28 0', 'M24 20a4 4 0 1 1-8 0 4 4 0 1 1 8 0M11 14a10 10 0 0 1 6-5']
+    };
+    const data = [
+      ['idea', 'ایده', 'IDEA', 'یک تجربهٔ واقعی که فقط شما از آن خبر دارید، به یک جمله تبدیل می‌شود.', 4, 4],
+      ['narr', 'روایت', 'NARRATIVE', 'ترتیب گفتن؛ از کجا شروع کنید تا سالن تا آخر با شما بماند.', 5, 5],
+      ['slides', 'اسلاید', 'SLIDES', 'هر اسلاید یک فکر. تصویر حرف می‌زند، متن فقط کمک می‌کند.', 2, 5],
+      ['body', 'بدن', 'BODY', 'جای ایستادن، دست‌ها و نگاه؛ بدن پیش از کلمه حرف می‌زند.', 1, 4],
+      ['voice', 'صدا', 'VOICE', 'سرعت، مکث و بلندی؛ صدایی که تا ردیف آخر برسد.', 0, 4],
+      ['calm', 'تسلط', 'COMPOSURE', 'اضطراب را حذف نمی‌کنیم؛ یاد می‌گیریم با آن روی صحنه بایستیم.', 0, 3]
+    ];
+    const cur = data.findIndex((x) => x[4] < x[5]);
+    const sel = this.state.sel;
+    const cx = 195, cy = 300, r = 145;
+    const P = (deg) => [cx + r * Math.cos(deg * Math.PI / 180), cy + r * Math.sin(deg * Math.PI / 180)];
+    const nodeDeg = (i) => -15 - i * 30;
+    let tx = 0, ty = 0;
+    const skills = data.map((x, i) => {
+      const [fx, fy] = P(nodeDeg(i));
+      const px = Math.round(fx), py = Math.round(fy);
+      const isSel = i === sel, done = x[4] === x[5], isCur = i === cur;
+      if (isSel) { tx = px; ty = py; }
+      const ic = icons[x[0]];
+      return {
+        name: x[1], isSel, back: ic[0], front: ic[1], detail: ic[2],
+        backFill: isCur ? '#E31E24' : (done ? accent : '#5A4C44'),
+        pick: () => this.setState({ sel: i }),
+        pos: 'position: absolute; left: ' + (px - 30) + 'px; top: ' + (py - 30) + 'px; width: 60px; height: 60px',
+        glow: 'position: absolute; left: -30px; top: -30px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, rgba(255,59,63,0.55), rgba(255,59,63,0) 62%); filter: blur(8px); pointer-events: none; transition: opacity 500ms cubic-bezier(.2,0,0,1); opacity: ' + (isSel ? 1 : 0),
+        tile: 'position: relative; width: 60px; height: 60px; border-radius: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; background: linear-gradient(145deg, rgba(255,255,255,' + (isSel ? '0.14' : '0.07') + '), rgba(255,255,255,0.02)); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid ' + (isSel ? 'rgba(255,107,111,0.75)' : 'rgba(255,255,255,0.10)') + '; box-shadow: ' + (isSel ? '0 0 0 4px rgba(227,30,36,0.14), 0 12px 32px rgba(227,30,36,0.40)' : 'inset 0 1px 0 rgba(255,255,255,0.08)'),
+        iconStyle: 'transition: opacity 400ms; opacity: ' + (done || isCur || isSel ? 1 : 0.7),
+        hasDot: done,
+        dotClass: '',
+        dot: 'position: absolute; top: -3px; left: -3px; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; background: ' + accent + '; border: 2px solid #0E0B0A'
+      };
+    });
+    const arc = (a1, a2) => { const [x1, y1] = P(a1), [x2, y2] = P(a2); return 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + 'A' + r + ' ' + r + ' 0 0 0 ' + x2.toFixed(1) + ' ' + y2.toFixed(1); };
+    const progDeg = nodeDeg(cur) - 30 * (data[cur][4] / data[cur][5]);
+    const [bx, by] = P(progDeg);
+    const lx = 195, ly = 12, dx = tx - lx, dy = ty - ly;
+    const ang = -Math.atan2(dx, dy) * 180 / Math.PI;
+    const len = Math.round(Math.sqrt(dx * dx + dy * dy) + 46);
+    const x = data[sel], done = x[4] === x[5], isCur = sel === cur;
+    const sc = done ? accent : (isCur ? '#FF6B6F' : '#8C817A');
+    const segs = Array.from({ length: x[5] }, (_, k) => ({ style: 'flex: 1; height: 6px; border-radius: 3px; background: ' + (k < x[4] ? accent + '; box-shadow: 0 0 8px ' + accent + '88' : 'rgba(255,255,255,0.10)') }));
+    const ok = data.reduce((s, y) => s + y[4], 0), all = data.reduce((s, y) => s + y[5], 0);
+    return {
+      accent, skills,
+      readiness: fa(Math.round(ok / all * 100)) + '٪',
+      arcDone: arc(-5, progDeg),
+      arcRest: arc(progDeg, -175),
+      arcGlow: 'filter: drop-shadow(0 0 6px ' + accent + ')',
+      ballStyle: 'position: absolute; left: ' + Math.round(bx - 7) + 'px; top: ' + Math.round(by - 7) + 'px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFFFFF, ' + accent + ' 70%); box-shadow: 0 0 14px 3px ' + accent,
+      amberBlob: 'position: absolute; right: -40px; bottom: 60px; width: 180px; height: 140px; border-radius: 50%; background: radial-gradient(ellipse at center, ' + accent + '55, ' + accent + '00 70%); filter: blur(24px)',
+      coneStyle: 'position: absolute; left: 110px; top: 12px; width: 170px; height: ' + len + 'px; transform-origin: 50% 0; transform: rotate(' + ang.toFixed(1) + 'deg); clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, rgba(255,120,124,0.55) 0%, rgba(227,30,36,0.20) 60%, rgba(227,30,36,0) 100%); filter: blur(2px); pointer-events: none',
+      sel: {
+        name: x[1], purpose: x[3], segs, isCur,
+        status: done ? 'کامل' : (isCur ? 'در جریان' : 'پیش رو'),
+        statusStyle: 'display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: ' + sc,
+        code: 'SKILL 0' + (sel + 1) + ' · ' + x[2],
+        criteria: fa(x[4]) + ' از ' + fa(x[5]) + ' معیار تأیید شده',
+        cta: done ? 'مرور دوباره' : (isCur ? 'ادامهٔ تمرین' : 'شروع')
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

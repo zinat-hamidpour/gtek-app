@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<title>مهارت‌ها · جهت الف: نور</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#121011}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.3}}
+.live{animation:breathe 2.4s ease-in-out infinite}
+@keyframes flick{0%{opacity:.35}18%{opacity:1}26%{opacity:.6}40%,100%{opacity:1}}
+.cone{transition:transform 700ms cubic-bezier(.2,0,0,1),height 700ms cubic-bezier(.2,0,0,1);animation:flick 900ms cubic-bezier(.2,0,0,1) 1}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #121011; color: #F2EFEF; font-family: 'Vazirmatn', sans-serif">
+
+  <header style="position: absolute; top: 0; left: 0; right: 0; padding: 24px 16px 0; display: flex; align-items: center; gap: 12px; z-index: 3">
+    <button aria-label="بازگشت" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: 1px solid #2F2A2C; background: rgba(255,255,255,0.03); color: #F2EFEF; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+    </button>
+    <div style="display: flex; flex-direction: column; gap: 0">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #8F8789" dir="ltr">SKILLS · 06</span>
+      <h1 style="margin: 0; font-size: 28px; font-weight: 800; line-height: 1.4">مهارت‌ها</h1>
+      <span style="font-size: 14px; color: #B5AEAF">{{summary}}</span>
+    </div>
+  </header>
+
+  <div style="position: absolute; top: 130px; left: 0; width: 390px; height: 420px" aria-label="صحنهٔ مهارت‌ها">
+    <div style="position: absolute; top: 0; left: 40px; right: 40px; height: 1px; background: #2F2A2C" aria-hidden="true"></div>
+    <div class="cone" style="{{coneStyle}}" aria-hidden="true"></div>
+    <div style="position: absolute; top: 0; left: 179px; width: 32px; height: 14px; box-sizing: border-box; border-radius: 0 0 10px 10px; background: #242022; border: 1px solid #4A4446" aria-hidden="true"></div>
+    <div style="position: absolute; top: 12px; left: 187px; width: 16px; height: 2px; border-radius: 1px; background: #FF6B6F; box-shadow: 0 0 10px 2px rgba(255,59,63,0.8)" aria-hidden="true"></div>
+
+    <div style="position: absolute; left: 55px; top: 345px; width: 280px; height: 44px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(227,30,36,0.22), rgba(227,30,36,0) 70%); border: 1px solid rgba(255,255,255,0.06)" aria-hidden="true"></div>
+    <svg style="position: absolute; left: 175px; top: 262px" width="40" height="110" viewBox="0 0 40 110" fill="none" stroke="#B5AEAF" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+      <rect x="12" y="2" width="16" height="28" rx="8"></rect>
+      <path d="M15 10h10M15 16h10M15 22h10" stroke-width="1" stroke="#8F8789"></path>
+      <path d="M20 30v74M10 106h20"></path>
+    </svg>
+
+    <sc-for list="{{skills}}" as="s" hint-placeholder-count="6">
+      <div style="{{s.pos}}">
+        <div style="{{s.glow}}" aria-hidden="true"></div>
+        <button onClick="{{s.pick}}" aria-label="{{s.name}}" aria-pressed="{{s.isSel}}" style="{{s.btn}}">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.d}}"></path></svg>
+          <sc-if value="{{s.hasDot}}" hint-placeholder-val="{{ true }}">
+            <span class="{{s.dotClass}}" style="{{s.dot}}"></span>
+          </sc-if>
+        </button>
+        <span style="{{s.label}}">{{s.name}}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="position: absolute; left: 40px; bottom: 150px; width: 310px; height: 180px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(227,30,36,0.35), rgba(227,30,36,0) 70%); filter: blur(20px)" aria-hidden="true"></div>
+
+  <section aria-label="جزئیات مهارت" style="position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 20px; border-radius: 20px; background: rgba(36,32,34,0.55); border: 1px solid rgba(255,255,255,0.10); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+      <span style="{{sel.statusStyle}}">{{sel.status}}</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; color: #8F8789" dir="ltr">{{sel.code}}</span>
+    </div>
+    <h2 style="margin: 0; font-size: 24px; font-weight: 800; line-height: 1.4">{{sel.name}}</h2>
+    <p style="margin: 0; font-size: 14px; line-height: 1.9; color: #B5AEAF">{{sel.purpose}}</p>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; gap: 4px">
+        <sc-for list="{{sel.segs}}" as="g" hint-placeholder-count="5">
+          <div style="{{g.style}}"></div>
+        </sc-for>
+      </div>
+      <span style="font-size: 12px; color: #B5AEAF">{{sel.criteria}}</span>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <button style="flex: 1; height: 48px; border-radius: 10px; border: none; background: #E31E24; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{sel.cta}}</button>
+      <button style="height: 48px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); background: transparent; color: #F2EFEF; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">درسنامه</button>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 2 }; }
+  renderVals() {
+    const fa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    const data = [
+      ['ایده', 'IDEA', 'یک تجربهٔ واقعی که فقط شما از آن خبر دارید، به یک جمله تبدیل می‌شود.', 4, 4, 'M7 4l7-1 6 6-2 9-8 3-6-6zM14 3l-2 8 6 7M12 11l-8 1'],
+      ['روایت', 'NARRATIVE', 'ترتیب گفتن؛ از کجا شروع کنید تا سالن تا آخر با شما بماند.', 5, 5, 'M3 18c4 0 4-12 9-12s5 12 9 12M18 15l3 3-3 3'],
+      ['اسلاید', 'SLIDES', 'هر اسلاید یک فکر. تصویر حرف می‌زند، متن فقط کمک می‌کند.', 2, 5, 'M3 5h18v12H3zM12 17v4M8 21h8M7 13l3-3 3 2 4-4'],
+      ['بدن', 'BODY', 'جای ایستادن، دست‌ها و نگاه؛ بدن پیش از کلمه حرف می‌زند.', 1, 4, 'M14.5 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M12 9v6M8 11l4-2 4 2M9 21l3-6 3 6'],
+      ['صدا', 'VOICE', 'سرعت، مکث و بلندی؛ صدایی که تا ردیف آخر برسد.', 0, 4, 'M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2'],
+      ['تسلط', 'COMPOSURE', 'اضطراب را حذف نمی‌کنیم؛ یاد می‌گیریم با آن روی صحنه بایستیم.', 0, 3, 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0']
+    ];
+    const cur = data.findIndex((x) => x[3] < x[4]);
+    const sel = this.state.sel;
+    const cx = 195, cy = 290, r = 145;
+    let tx = 0, ty = 0;
+    const skills = data.map((x, i) => {
+      const th = (-15 - i * 30) * Math.PI / 180;
+      const px = Math.round(cx + r * Math.cos(th)), py = Math.round(cy + r * Math.sin(th));
+      const isSel = i === sel, done = x[3] === x[4], isCur = i === cur;
+      if (isSel) { tx = px; ty = py; }
+      return {
+        name: x[0], d: x[5], isSel,
+        pick: () => this.setState({ sel: i }),
+        pos: 'position: absolute; left: ' + (px - 28) + 'px; top: ' + (py - 28) + 'px; width: 56px; display: flex; flex-direction: column; align-items: center; gap: 6px',
+        glow: 'position: absolute; left: -24px; top: -24px; width: 104px; height: 104px; border-radius: 50%; background: radial-gradient(circle, rgba(255,59,63,0.55), rgba(255,59,63,0) 65%); filter: blur(6px); pointer-events: none; transition: opacity 500ms cubic-bezier(.2,0,0,1); opacity: ' + (isSel ? 1 : 0),
+        btn: 'position: relative; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: all 300ms cubic-bezier(.2,0,0,1); background: rgba(255,255,255,' + (isSel ? '0.10' : '0.04') + '); border: 1px solid ' + (isSel ? 'rgba(255,255,255,0.40)' : 'rgba(255,255,255,0.10)') + '; color: ' + (isSel ? '#FFFFFF' : (done ? '#F2B544' : '#B5AEAF')),
+        hasDot: done || isCur,
+        dotClass: isCur ? 'live' : '',
+        dot: 'position: absolute; top: 3px; right: 3px; width: 8px; height: 8px; border-radius: 50%; background: ' + (isCur ? '#E31E24; box-shadow: 0 0 8px rgba(227,30,36,0.9)' : '#F2B544'),
+        label: 'font-size: 12px; white-space: nowrap; transition: color 300ms; font-weight: ' + (isSel ? 700 : 500) + '; color: ' + (isSel ? '#F2EFEF' : '#8F8789')
+      };
+    });
+    const lx = 195, ly = 12, dx = tx - lx, dy = ty - ly;
+    const ang = -Math.atan2(dx, dy) * 180 / Math.PI;
+    const len = Math.round(Math.sqrt(dx * dx + dy * dy) + 44);
+    const coneStyle = 'position: absolute; left: 115px; top: 12px; width: 160px; height: ' + len + 'px; transform-origin: 50% 0; transform: rotate(' + ang.toFixed(1) + 'deg); clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, rgba(255,107,111,0.55) 0%, rgba(227,30,36,0.22) 60%, rgba(227,30,36,0) 100%); filter: blur(2px); pointer-events: none';
+    const x = data[sel], done = x[3] === x[4], isCur = sel === cur;
+    const status = done ? 'کامل' : (isCur ? 'در جریان' : 'پیش رو');
+    const sc = done ? '#F2B544' : (isCur ? '#FF6B6F' : '#8F8789');
+    const segs = Array.from({ length: x[4] }, (_, k) => ({ style: 'flex: 1; height: 6px; border-radius: 3px; background: ' + (k < x[3] ? '#F2B544' : '#2F2A2C') }));
+    const nDone = data.filter((y) => y[3] === y[4]).length;
+    return {
+      skills, coneStyle,
+      summary: fa(nDone) + ' کامل · ۱ در جریان · ' + fa(data.length - nDone - 1) + ' پیش رو',
+      sel: {
+        name: x[0], purpose: x[2], status, segs,
+        statusStyle: 'font-size: 12px; font-weight: 700; color: ' + sc,
+        code: 'SKILL 0' + (sel + 1) + ' · ' + x[1],
+        criteria: fa(x[3]) + ' از ' + fa(x[4]) + ' معیار تأیید شده',
+        cta: done ? 'مرور دوباره' : (isCur ? 'ادامهٔ تمرین' : 'شروع')
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

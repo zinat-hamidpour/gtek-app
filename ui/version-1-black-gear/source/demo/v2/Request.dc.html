@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<title>نسخهٔ ۲ — درخواست جلسه</title>
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141213}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+textarea::placeholder{color:#8E8789}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; min-height: 900px; background: #141213; color: #F2F0F0; font-family: 'Vazirmatn', sans-serif; font-size: 13px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end">
+  <div aria-hidden="true" style="flex: 1; min-height: 90px"></div>
+  <section aria-label="درخواست جلسه" style="border-radius: 26px 26px 0 0; background: #1E1B1C; border-top: 1px solid #2E2A2B; padding: 10px 18px 24px; display: flex; flex-direction: column; gap: 16px">
+    <div aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #4A4446"></div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-size: 17px; font-weight: 800">درخواست جلسه</h1>
+      <span style="font-size: 11.5px; color: #A8A2A3">موضوع: <span style="color: #FF8A8D; font-weight: 700">Q۵ · صدا و لحن</span></span>
+    </div>
+
+    <fieldset style="margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: 8px">
+      <legend style="font-size: 12px; font-weight: 700; margin-bottom: 8px">کجا گیر کرده‌ای؟</legend>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+        <sc-for list="{{topics}}" as="t" hint-placeholder-count="5">
+          <button type="button" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+    </fieldset>
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="note" style="font-size: 12px; font-weight: 700">یک خط توضیح <span style="font-weight: 400; color: #A8A2A3">(اختیاری)</span></label>
+      <textarea id="note" rows="2" placeholder="مثلاً: وقتی به عدد اصلی می‌رسم تند می‌شوم" style="box-sizing: border-box; border-radius: 12px; border: 1px solid #3A3536; background: #141213; color: #F2F0F0; padding: 10px 12px; font-family: inherit; font-size: 13px; line-height: 1.8; resize: none"></textarea>
+    </div>
+
+    <fieldset style="margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: 8px">
+      <legend style="font-size: 12px; font-weight: 700; margin-bottom: 8px">زمان‌های آزاد مربی</legend>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{slots}}" as="s" hint-placeholder-count="6">
+          <button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="{{s.style}}">
+            <span style="font-size: 11px">{{s.day}}</span>
+            <span style="font-size: 12.5px; font-weight: 700">{{s.time}}</span>
+          </button>
+        </sc-for>
+      </div>
+      <span style="font-size: 11px; color: #A8A2A3">جلسه ۲۰ دقیقه · Google Meet · لینک بعد از تأیید مربی می‌آید</span>
+    </fieldset>
+
+    <div style="border-radius: 12px; background: #141213; padding: 10px 12px; display: flex; justify-content: space-between; font-size: 11.5px">
+      <span style="color: #CFC9CA">جلسه‌های اضافهٔ این دوره</span>
+      <span style="font-weight: 700">۱ از ۳ استفاده شده</span>
+    </div>
+
+    <button type="button" style="min-height: 50px; border-radius: 14px; border: none; background: {{accent}}; color: #FFFFFF; font-family: inherit; font-size: 13.5px; font-weight: 800">ارسال درخواست</button>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E31E24","options":["#E31E24","#C81A20","#B3161B"]},"$preview":{"width":390,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { topics: { 'سرعت گفتار': true }, slot: 1 };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#E31E24';
+    const chip = (on) => 'min-height: 38px; padding: 0 12px; border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; ' + (on ? 'background: #2A1214; color: #FFFFFF; border: 1.5px solid ' + accent : 'background: #141213; color: #CFC9CA; border: 1px solid #3A3536');
+    const labels = ['سرعت گفتار', 'مکث‌ها', 'لرزش صدا', 'لحن پایان', 'چیز دیگر'];
+    const topics = labels.map((l) => {
+      const on = !!this.state.topics[l];
+      return { label: l, pressed: on ? 'true' : 'false', style: chip(on), pick: () => this.setState({ topics: Object.assign({}, this.state.topics, { [l]: !on }) }) };
+    });
+    const raw = [['شنبه', '۱۰:۰۰'], ['شنبه', '۱۸:۳۰'], ['دوشنبه', '۱۷:۰۰'], ['دوشنبه', '۱۹:۰۰'], ['چهارشنبه', '۰۹:۳۰'], ['چهارشنبه', '۱۸:۰۰']];
+    const slots = raw.map((r, i) => {
+      const on = this.state.slot === i;
+      return { day: r[0], time: r[1], pressed: on ? 'true' : 'false', pick: () => this.setState({ slot: i }),
+        style: 'min-height: 52px; border-radius: 12px; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; cursor: pointer; ' + (on ? 'background: ' + accent + '; color: #FFFFFF; border: none' : 'background: #141213; color: #E9E5E6; border: 1px solid #3A3536') };
+    });
+    return { accent, topics, slots };
+  }
+}
+</script>
+</body>
+</html>

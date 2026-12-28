@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<title>مهارت‌ها — دموی مدار</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C0D11}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.scr{--ember:217,80,74;position:relative;width:390px;height:844px;overflow:hidden;background:#0C0D11;color:#EDE7E2;font-family:"Vazirmatn",system-ui,sans-serif;direction:rtl}
+.air{position:absolute;inset:0;pointer-events:none}
+.air i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.28}
+.frost{position:absolute;inset:0;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);background:rgba(12,13,17,.25);pointer-events:none}
+.orbit{position:absolute;left:50%;top:440px;width:0;height:0}
+.orbit .rg{position:absolute;left:0;top:0;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.center{position:absolute;left:0;top:0;transform:translate(-50%,-56%);transition:opacity .4s;pointer-events:none}
+.sk{all:unset;position:absolute;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;cursor:pointer;
+ transform:translate(var(--x),var(--y));transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s,filter .35s,box-shadow .35s;
+ background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.09),rgba(255,255,255,.015) 60%);
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+ box-shadow:inset 0 0 22px rgba(var(--c),.30),inset 0 1px 0 rgba(255,255,255,.18),0 0 26px rgba(var(--c),.16);
+ border:1px solid rgba(var(--c),.38)}
+.sk:focus-visible{outline:2px solid rgba(255,255,255,.6);outline-offset:6px}
+.sk .glow{position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(var(--c),.22),transparent 65%);z-index:-1}
+.sk .ring{position:absolute;left:-7px;top:-7px;width:110px;height:110px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:1.4}
+.ring .track{stroke:rgba(255,255,255,.07)}
+.ring .arc{stroke:rgba(var(--c),.85);stroke-linecap:round}
+.ring .ticks{stroke:rgba(255,255,255,.2);stroke-width:1;opacity:0;transition:opacity .3s}
+.st-next{border-style:dashed}
+.st-next .ring .track{stroke:rgba(255,255,255,.24);stroke-dasharray:1.5 4}
+.st-next .ring .arc{opacity:0}
+.ico{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .3s,transform .4s}
+.ico img{width:66px;height:66px}
+.pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2px;opacity:0;transform:scale(.85);transition:opacity .3s,transform .4s}
+.pct b{font-weight:300;font-size:30px}
+.pct span{font-size:13px;color:#9A938C}
+.badge{position:absolute;top:2px;right:4px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(var(--c),.22);border:1px solid rgba(var(--c),.7)}
+.orbit.has .sk{opacity:.42;filter:saturate(.6)}
+.orbit.has .sk.sel{opacity:1;filter:none;transform:translate(var(--x),var(--y)) scale(1.14);border-color:rgba(var(--ember),.85);
+ box-shadow:inset 0 0 26px rgba(var(--ember),.30),inset 0 1px 0 rgba(255,255,255,.22),0 0 0 4px rgba(var(--ember),.10),0 0 34px rgba(var(--ember),.40)}
+.sk.sel .glow{background:radial-gradient(circle,rgba(var(--ember),.28),transparent 65%)}
+.sk.sel .ico{opacity:0;transform:scale(.7)}
+.sk.sel .pct{opacity:1;transform:none}
+.sk.sel .ticks{opacity:1}
+.sk.sel .arc{stroke:rgba(255,140,128,.95);animation:draw .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes draw{from{stroke-dashoffset:100}}
+.orbit.has .center{opacity:.55}
+.capbtn{all:unset;cursor:pointer;display:inline-block;font-size:13px;padding:10px 20px;border-radius:999px;border:1px solid rgba(var(--ember),.6);color:#FFD9D3;background:rgba(var(--ember),.10)}
+.nav a{font-size:12px;color:#9A938C;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:56px;padding:8px 0}
+.nav a i{width:5px;height:5px;border-radius:50%}
+.page{position:absolute;inset:0;z-index:20;background:#0C0D11;overflow-y:auto;clip-path:circle(0 at var(--ox) var(--oy));transition:clip-path .6s cubic-bezier(.6,0,.2,1),visibility 0s .6s;visibility:hidden}
+.page.open{clip-path:circle(150% at var(--ox) var(--oy));visibility:visible;transition:clip-path .6s cubic-bezier(.6,0,.2,1)}
+.card{margin-top:14px;border-radius:22px;padding:16px 18px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09)}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:13px;border-top:1px solid rgba(255,255,255,.06)}
+.row.first{border-top:0}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;border:1.4px solid rgba(var(--c),.85)}
+.dot.f{background:rgba(var(--c),.85)}
+.dot.d{border-style:dashed;border-color:rgba(255,255,255,.3)}
+.m{margin-inline-start:auto;color:#9A938C;font-size:12px}
+</style>
+</helmet>
+<div class="scr">
+  <div class="air">
+    <i style="width:220px;height:220px;right:-40px;top:120px;background:#CDBF98"></i>
+    <i style="width:240px;height:240px;left:-60px;top:260px;background:#6F86B4"></i>
+    <i style="width:220px;height:220px;right:10px;top:470px;background:#8C6E9E"></i>
+    <i style="width:180px;height:180px;left:40px;top:560px;background:#B99470"></i>
+    <i style="width:200px;height:120px;left:95px;top:400px;background:#D9504A;opacity:.25"></i>
+  </div>
+  <div class="frost"></div>
+
+  <div style="position:absolute;top:0;left:0;right:0;padding:52px 22px 0;display:flex;justify-content:space-between;align-items:center">
+    <div style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-size:13px;color:#9A938C">ز</div>
+    <div style="direction:ltr;font-size:19px;font-weight:500;letter-spacing:.5px;display:flex;align-items:center;gap:3px"><span style="color:#fff">G</span><span style="width:7px;height:7px;border-radius:50%;background:#A3161A"></span><span style="color:#E5322D">TEK</span></div>
+  </div>
+  <div style="position:absolute;top:104px;right:24px;left:24px">
+    <h1 style="margin:0;font-size:22px;font-weight:500">مهارت‌های شما</h1>
+    <p style="margin:4px 0 0;font-size:13px;color:#9A938C">یک مهارت تأیید شده، چهار مهارت در جریان</p>
+  </div>
+
+  <div class="{{orbitCls}}">
+    <span class="rg" style="width:330px;height:330px;border:1px dotted rgba(255,255,255,.13)"></span>
+    <span class="rg" style="width:186px;height:186px;border:1px solid rgba(255,255,255,.07)"></span>
+    <div class="center"><img src="/_blob/896b208dd57f6b318bb9c5abb66ae81c" alt="" width="150" height="160"></div>
+    <sc-for list="{{skills}}" as="s" hint-placeholder-count="6">
+      <button class="{{s.cls}}" style="{{s.style}}" onClick="{{s.tap}}" aria-label="{{s.fa}}">
+        <span class="glow"></span>
+        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="track" cx="50" cy="50" r="46"></circle>
+          <circle class="arc" cx="50" cy="50" r="46" pathLength="100" style="{{s.dash}}"></circle>
+          <path class="ticks" d="M50 2v6M98 50h-6M50 98v-6M2 50h6"></path>
+        </svg>
+        <span class="ico"><img src="{{s.icon}}" alt=""></span>
+        <span class="pct"><b>{{s.pctFa}}</b><span>٪</span></span>
+        <sc-if value="{{s.done}}" hint-placeholder-val="{{ false }}">
+          <span class="badge"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+        </sc-if>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="position:absolute;left:24px;right:24px;top:664px;text-align:center">
+    <h2 style="margin:0;font-size:18px;font-weight:500">{{capT}}</h2>
+    <p style="margin:4px 0 10px;font-size:13px;color:#9A938C">{{capP}}</p>
+    <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+      <button class="capbtn" onClick="{{openSel}}">ورود به مهارت</button>
+    </sc-if>
+  </div>
+
+  <nav class="nav" style="position:absolute;left:18px;right:18px;bottom:22px;height:62px;border-radius:31px;display:flex;justify-content:space-around;align-items:center;background:rgba(255,255,255,.05);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.10)">
+    <a href="#" style="color:#EDE7E2"><i style="background:#E5322D;box-shadow:0 0 8px rgba(229,50,45,.8)"></i>مسیر</a>
+    <a href="#"><i></i>استودیو</a>
+    <a href="#"><i></i>آرشیو</a>
+    <a href="#"><i></i>نمایه</a>
+  </nav>
+
+  <section class="{{pageCls}}" style="{{pageStyle}}">
+    <div class="air"><i style="width:300px;height:300px;left:45px;top:20px;background:rgb({{cur.rgb}});opacity:.34"></i></div>
+    <div style="position:relative;padding:58px 22px 40px">
+      <button onClick="{{close}}" aria-label="بازگشت" style="all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05)">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="#EDE7E2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <div style="display:flex;flex-direction:column;align-items:center;margin-top:6px">
+        <div style="position:relative;width:176px;height:176px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.08),rgba(255,255,255,.01) 60%);border:1px solid rgba({{cur.rgb}},.4);box-shadow:inset 0 0 40px rgba({{cur.rgb}},.28),0 0 60px rgba({{cur.rgb}},.18)">
+          <svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;left:-9px;top:-9px;width:194px;height:194px;transform:rotate(-90deg)">
+            <circle cx="50" cy="50" r="47" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"></circle>
+            <circle cx="50" cy="50" r="47" fill="none" stroke="rgba({{cur.rgb}},.9)" stroke-width="1.4" stroke-linecap="round" pathLength="100" style="{{cur.dash}}"></circle>
+          </svg>
+          <img src="{{cur.icon}}" alt="" width="120" height="120">
+        </div>
+        <h1 style="margin:14px 0 2px;font-size:24px;font-weight:500">{{cur.fa}}</h1>
+        <p style="margin:0;font-size:13px;color:#9A938C">{{cur.line}}</p>
+      </div>
+
+      <div class="card" style="--c:{{cur.rgb}}">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px"><h3 style="margin:0;font-size:15px;font-weight:500">معیارهای مربی</h3><span style="font-size:12px;color:#9A938C">{{cur.critN}}</span></div>
+        <sc-for list="{{crit}}" as="c" hint-placeholder-count="5">
+          <div class="{{c.rowCls}}"><span class="{{c.dotCls}}"></span>{{c.t}}<span class="m">{{c.m}}</span></div>
+        </sc-for>
+      </div>
+      <div class="card" style="--c:{{cur.rgb}}">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px"><h3 style="margin:0;font-size:15px;font-weight:500">درس‌های کوتاه</h3><span style="font-size:12px;color:#9A938C">۳ درس</span></div>
+        <div class="row first"><span class="dot f"></span>چرا این مهارت مهم است<span class="m">۴ دقیقه</span></div>
+        <div class="row"><span class="dot"></span>سه اشتباه رایج<span class="m">۶ دقیقه</span></div>
+        <div class="row"><span class="dot d"></span>تمرین هدایت‌شده<span class="m">۵ دقیقه</span></div>
+      </div>
+      <div class="card" style="--c:{{cur.rgb}}">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px"><h3 style="margin:0;font-size:15px;font-weight:500">تمرین‌های ضبط‌شده</h3><span style="font-size:12px;color:#9A938C">۲ تمرین</span></div>
+        <div class="row first"><span class="dot f"></span>تمرین اول، بازخورد مربی رسید<span class="m">۱۸ آبان</span></div>
+        <div class="row"><span class="dot"></span>تمرین دوم، در انتظار بازخورد<span class="m">۲۲ آبان</span></div>
+      </div>
+      <a href="#" style="display:block;text-align:center;margin-top:18px;padding:15px;border-radius:18px;font-size:15px;font-weight:500;color:#fff;text-decoration:none;background:linear-gradient(180deg,rgba(229,50,45,.95),rgba(180,36,32,.95));box-shadow:0 10px 30px rgba(229,50,45,.28),inset 0 1px 0 rgba(255,255,255,.25)">درخواست جلسه با مربی</a>
+      <p style="text-align:center;font-size:11px;color:#8A847E;margin:14px 0 0">محتوای این صفحه نمونه است</p>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var st = this.state || {};
+    if (this.lastT === undefined) { this.lastT = 0; this.lastK = null; }
+    var fa = function(n){ return String(n).replace(/\d/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'[d]; }); };
+    var S = [
+      {k:'idea',fa:'ایده',pct:100,st:'done',rgb:'205,191,152',note:'تأیید شده',x:0,y:-150,icon:'/_blob/ccc29fbabf12285cebb76a9c9f940734'},
+      {k:'story',fa:'روایت',pct:80,st:'now',rgb:'185,148,112',note:'در جریان',x:128,y:-76,icon:'/_blob/ef45be1bbeb0f0898c0ff275a004a521'},
+      {k:'slide',fa:'اسلاید',pct:55,st:'now',rgb:'190,130,112',note:'در جریان',x:128,y:76,icon:'/_blob/b86247e12f1b436226f15a25fd8f089c'},
+      {k:'body',fa:'بدن',pct:40,st:'now',rgb:'160,126,184',note:'در جریان',x:0,y:150,icon:'/_blob/9d58503cb45ef92565ec43a3857eda51'},
+      {k:'voice',fa:'صدا',pct:25,st:'now',rgb:'111,134,180',note:'در جریان',x:-128,y:76,icon:'/_blob/ac1a72fa0b5c5f9c874e5b238be79b66'},
+      {k:'mastery',fa:'تسلط',pct:0,st:'next',rgb:'150,160,178',note:'پیشِ رو',x:-128,y:-76,icon:'/_blob/762026c666037526cb447fd9af2d6c10'}
+    ];
+    var self = this, sel = st.sel || null;
+    var skills = S.map(function(s){
+      return {
+        fa: s.fa, icon: s.icon, pctFa: fa(s.pct), done: s.st === 'done',
+        cls: 'sk st-' + s.st + (sel === s.k ? ' sel' : ''),
+        style: '--x:' + s.x + 'px;--y:' + s.y + 'px;--c:' + s.rgb,
+        dash: 'stroke-dasharray:' + s.pct + ' 100',
+        tap: function(e){
+          if (e && e.stopPropagation) e.stopPropagation();
+          var now = Date.now();
+          if (self.lastK === s.k && now - self.lastT < 400) { self.lastT = 0; self.setState({ sel: s.k, open: true }); return; }
+          self.lastK = s.k; self.lastT = now; self.setState({ sel: s.k });
+        }
+      };
+    });
+    var c = S.filter(function(s){ return s.k === (sel || 'story'); })[0];
+    var n = Math.round(c.pct / 20);
+    var names = ['ساختار روشن','پیوند با تجربهٔ شخصی','زبان ساده و دقیق','نقطهٔ اوج','پایان به‌یادماندنی'];
+    var crit = names.map(function(t, i){
+      return { t: t, rowCls: i === 0 ? 'row first' : 'row',
+        dotCls: i < n ? 'dot f' : (i === n ? 'dot' : 'dot d'),
+        m: i < n ? 'تأیید شد' : (i === n ? 'در حال کار' : '') };
+    });
+    return {
+      skills: skills, crit: crit,
+      orbitCls: sel ? 'orbit has' : 'orbit',
+      hasSel: !!sel,
+      capT: sel ? c.fa : 'روی هر مهارت بزنید',
+      capP: sel ? (c.note + ' — ' + fa(c.pct) + '٪ از معیارها') : 'دوبار زدن، مهارت را باز می‌کند',
+      openSel: function(){ self.setState({ open: true }); },
+      close: function(){ self.setState({ open: false }); },
+      pageCls: st.open ? 'page open' : 'page',
+      pageStyle: '--ox:' + (195 + c.x) + 'px;--oy:' + (440 + c.y) + 'px',
+      cur: { fa: c.fa, rgb: c.rgb, icon: c.icon, line: c.note + ' — ' + fa(c.pct) + '٪',
+        dash: 'stroke-dasharray:' + c.pct + ' 100', critN: fa(n) + ' از ۵' }
+    };
+  }
+}
+</script>
+</body>
+</html>

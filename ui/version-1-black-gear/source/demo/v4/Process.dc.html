@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<title>روند — از کانه تا گندله</title>
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#121011}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinBack{to{transform:rotate(-360deg)}}
+@keyframes pulse{0%{transform:scale(0.7);opacity:0.9}100%{transform:scale(1.9);opacity:0}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes zoomIn{from{transform:scale(0.12);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes zoomOut{from{transform:scale(1);opacity:1}to{transform:scale(0.12);opacity:0}}
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes sweep{from{transform:rotate(-70deg)}to{transform:rotate(0deg)}}
+@keyframes shimmer{0%,100%{opacity:0.25}50%{opacity:0.6}}
+.flow{stroke-dasharray:3 9;animation:flow 0.9s linear infinite}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 6s linear infinite}
+.spinBack{transform-box:fill-box;transform-origin:center;animation:spinBack 6s linear infinite}
+.drum{transform-box:fill-box;transform-origin:center;animation:spin 3.2s linear infinite}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+.breathe{transform-box:fill-box;transform-origin:center;animation:breathe 4s ease-in-out infinite}
+.shimmer{animation:shimmer 3s ease-in-out infinite}
+.zin{animation:zoomIn 0.42s cubic-bezier(0.2,0.8,0.2,1) both}
+.zout{animation:zoomOut 0.28s cubic-bezier(0.4,0,1,1) both}
+.rise1{animation:rise 0.5s 0.25s cubic-bezier(0.2,0.8,0.2,1) both}
+.rise2{animation:rise 0.5s 0.4s cubic-bezier(0.2,0.8,0.2,1) both}
+.rise3{animation:rise 0.5s 0.55s cubic-bezier(0.2,0.8,0.2,1) both}
+.needle{transform-box:view-box;transform-origin:60px 60px;animation:sweep 0.9s 0.3s cubic-bezier(0.2,0.9,0.3,1.2) both}
+.st:focus-visible{outline:2px solid #E31E24;outline-offset:4px}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 1120px; background: #121011; color: #ECE8E0; font-family: 'Vazirmatn', sans-serif; font-size: 13px; box-sizing: border-box; position: relative; overflow: hidden">
+
+  <div style="{{mapStyle}}">
+    <header style="padding: 16px 20px 0; display: flex; align-items: center; justify-content: space-between">
+      <img src="/_blob/707e517eb921b0f1b55fb9cd4df9447a" alt="G.TEK" style="height: 20px; width: auto; display: block">
+      <span style="font-size: 10.5px; letter-spacing: 1.5px; color: #8E8789">خط آماده‌سازی · پنجمین دوره</span>
+    </header>
+
+    <div style="padding: 22px 20px 0; display: flex; justify-content: space-between; align-items: flex-end">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.3px">از کانه تا گندله</h1>
+        <span style="font-size: 12px; color: #A8A2A3; line-height: 1.9; max-width: 230px">تجربهٔ شما ماده‌ای خام است. این خط آن را به ارائه‌ای فشرده، گرد و محکم تبدیل می‌کند.</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 12px; border: 1px solid #3A3536; border-radius: 12px">
+        <span style="font-size: 10px; color: #8E8789">ظرفیت خط</span>
+        <span style="font-size: 20px; font-weight: 300; line-height: 1.2">۴۳<span style="font-size: 12px; color: #8E8789">٪</span></span>
+      </div>
+    </div>
+
+    <div dir="ltr" style="position: relative; width: 390px; height: 880px; margin-top: 18px">
+      <svg aria-hidden="true" style="position: absolute; left: 0; top: 0" width="390" height="880" viewBox="0 0 390 880">
+        <g stroke="#2E2A2B" stroke-width="1">
+          <path d="M20 0 V880 M370 0 V880" stroke-dasharray="1 6"></path>
+        </g>
+
+        <path d="M285 112 V150 H110 V180" fill="none" stroke="#3A3536" stroke-width="6" stroke-linecap="round"></path>
+        <path d="M285 112 V150 H110 V180" fill="none" stroke="{{accent}}" stroke-width="2" class="flow"></path>
+        <path d="M110 236 V272 H195 V300" fill="none" stroke="#3A3536" stroke-width="6" stroke-linecap="round"></path>
+        <path d="M110 236 V272 H195 V300" fill="none" stroke="{{accent}}" stroke-width="2" class="flow"></path>
+        <path d="M80 300 H310" fill="none" stroke="#3A3536" stroke-width="6" stroke-linecap="round"></path>
+        <path d="M195 300 H80 M195 300 H310" fill="none" stroke="{{accent}}" stroke-width="2" class="flow"></path>
+        <path d="M80 300 V334 M195 300 V334 M310 300 V334" fill="none" stroke="#3A3536" stroke-width="6" stroke-linecap="round"></path>
+        <path d="M80 300 V334 M195 300 V334 M310 300 V334" fill="none" stroke="{{accent}}" stroke-width="2" class="flow"></path>
+
+        <path d="M80 396 V432 H310 V396 M195 432 V474" fill="none" stroke="#2E2A2B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M80 396 V432 H310 V396 M195 432 V474" fill="none" stroke="#5A5456" stroke-width="1.4" stroke-dasharray="2 6"></path>
+        <path d="M195 530 V572 H270 V602" fill="none" stroke="#2E2A2B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M195 530 V572 H270 V602" fill="none" stroke="#5A5456" stroke-width="1.4" stroke-dasharray="2 6"></path>
+        <path d="M270 664 V700 H195 V724" fill="none" stroke="#2E2A2B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M270 664 V700 H195 V724" fill="none" stroke="#5A5456" stroke-width="1.4" stroke-dasharray="2 6"></path>
+
+        <g fill="none" stroke="#ECE8E0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M245 60 H325 L315 72 H255 Z M255 72 L265 86 H305 L315 72 M265 86 L273 100 H297 L305 86"></path>
+          <path d="M273 100 L285 112 L297 100"></path>
+          <circle cx="300" cy="50" r="3" fill="#ECE8E0"></circle><path d="M300 53 L296 62 M300 53 L304 61"></path>
+        </g>
+
+        <g fill="none" stroke="#ECE8E0" stroke-width="1.6">
+          <rect x="78" y="180" width="64" height="56" rx="6"></rect>
+          <g class="spin"><circle cx="98" cy="208" r="12"></circle><path d="M98 192 V196 M98 220 V224 M82 208 H86 M110 208 H114 M87 197 L90 200 M106 216 L109 219 M109 197 L106 200 M90 216 L87 219"></path></g>
+          <g class="spinBack"><circle cx="123" cy="208" r="9"></circle><path d="M123 195 V199 M123 217 V221 M110 208 H114 M132 208 H136"></path></g>
+        </g>
+
+        <g fill="none" stroke-width="1.6">
+          <rect x="60" y="334" width="40" height="62" rx="20" stroke="{{accent}}"></rect>
+          <g class="drum"><path d="M80 350 V380 M68 365 H92" stroke="{{accent}}"></path></g>
+          <rect x="175" y="334" width="40" height="62" rx="20" stroke="#ECE8E0"></rect>
+          <g class="drum"><path d="M195 350 V380 M183 365 H207" stroke="#ECE8E0"></path></g>
+          <rect x="290" y="334" width="40" height="62" rx="20" stroke="{{accent}}"></rect>
+          <g class="drum"><path d="M310 350 V380 M298 365 H322" stroke="{{accent}}"></path></g>
+        </g>
+        <circle cx="80" cy="365" r="22" fill="none" stroke="{{accent}}" stroke-width="1.5" class="pulse"></circle>
+
+        <g fill="none" stroke="#5A5456" stroke-width="1.6" stroke-linejoin="round">
+          <g transform="rotate(-6 195 502)"><rect x="120" y="488" width="150" height="28" rx="14"></rect><path d="M140 488 V516 M250 488 V516"></path></g>
+          <path d="M282 492 q8 -10 0 -18 q14 8 6 22" stroke-linecap="round"></path>
+        </g>
+
+        <g fill="none" stroke="#5A5456" stroke-width="1.6">
+          <ellipse cx="270" cy="634" rx="40" ry="16"></ellipse><ellipse cx="270" cy="630" rx="40" ry="16"></ellipse>
+          <circle cx="258" cy="628" r="4"></circle><circle cx="276" cy="624" r="3"></circle><circle cx="284" cy="633" r="5"></circle>
+        </g>
+
+        <g class="breathe">
+          <circle cx="195" cy="790" r="50" fill="{{accent}}"></circle>
+          <path d="M165 768 A38 38 0 0 1 200 752" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" class="shimmer"></path>
+          <circle cx="195" cy="790" r="50" fill="none" stroke="#7A0F13" stroke-width="2"></circle>
+        </g>
+      </svg>
+
+      <sc-for list="{{stations}}" as="s" hint-placeholder-count="7">
+        <button type="button" class="st" onClick="{{s.open}}" aria-label="{{s.aria}}" style="{{s.btnStyle}}">
+          <span style="{{s.tagStyle}}">{{s.num}}</span>
+          <span dir="rtl" style="display: flex; flex-direction: column; align-items: flex-start; gap: 0; text-align: right">
+            <span style="font-size: 12.5px; font-weight: 700; color: #ECE8E0; white-space: nowrap">{{s.name}}</span>
+            <span style="{{s.subStyle}}">{{s.sub}}</span>
+          </span>
+        </button>
+      </sc-for>
+
+      <span dir="rtl" style="position: absolute; right: 20px; top: 252px; font-size: 10px; letter-spacing: 1px; color: #8E8789">تغلیظ · سه واحد موازی</span>
+      <div dir="rtl" style="position: absolute; left: 0; right: 0; top: 852px; display: flex; flex-direction: column; align-items: center; gap: 2px">
+        <span style="font-size: 14px; font-weight: 800">گندله · اجرای اصلی</span>
+        <span style="font-size: 11px; color: #8E8789">[تاریخ رویداد] · محصول نهایی این خط</span>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+    <section aria-label="{{sel.name}}" style="{{panelStyle}}" class="{{panelClass}}">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <button type="button" onClick="{{close}}" style="min-height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid #3A3536; background: transparent; color: #ECE8E0; font-size: 12px; display: flex; align-items: center; gap: 6px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+          نقشهٔ خط
+        </button>
+        <span style="font-size: 10.5px; letter-spacing: 1.5px; color: #8E8789">ایستگاه {{sel.num}} · {{sel.unit}}</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 26px">
+        <span style="{{sel.stateStyle}}">{{sel.sub}}</span>
+        <h2 style="margin: 0; font-size: 26px; font-weight: 800; line-height: 1.4">{{sel.name}}</h2>
+        <p style="margin: 0; font-size: 13px; line-height: 2.1; color: #CFC9CA">{{sel.desc}}</p>
+      </div>
+
+      <div class="rise1" style="margin-top: 22px; display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 18px; border: 1px solid #2E2A2B; background: #1A1718">
+        <svg role="img" aria-label="{{sel.gaugeAria}}" width="120" height="74" viewBox="0 0 120 74">
+          <path d="M14 60 A46 46 0 0 1 106 60" fill="none" stroke="#2E2A2B" stroke-width="8" stroke-linecap="round"></path>
+          <path d="{{sel.arc}}" fill="none" stroke="{{accent}}" stroke-width="8" stroke-linecap="round"></path>
+          <g transform="{{sel.needleRot}}"><g class="needle"><path d="M60 60 L60 24" stroke="#ECE8E0" stroke-width="2.4" stroke-linecap="round"></path></g></g>
+          <circle cx="60" cy="60" r="5" fill="#ECE8E0"></circle>
+        </svg>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 10.5px; color: #8E8789">عیار این ایستگاه</span>
+          <span style="font-size: 20px; font-weight: 300">{{sel.grade}}</span>
+          <span style="font-size: 11px; color: #A8A2A3">معیارهای تأییدشده توسط مربی</span>
+        </div>
+      </div>
+
+      <div class="rise2" style="margin-top: 14px; border-radius: 6px; overflow: hidden; border: 2px solid {{accent}}">
+        <div style="background: {{accent}}; color: #FFFFFF; padding: 8px 12px; display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.5px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L22 20H2z"></path><path d="M12 10v4M12 17v.5" stroke-linecap="round"></path></svg>
+          دستورالعمل ایمنی صحنه
+        </div>
+        <p style="margin: 0; padding: 14px 14px 16px; background: #1A1718; font-size: 14px; font-weight: 700; line-height: 2">{{sel.tip}}</p>
+      </div>
+
+      <div class="rise3" style="margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <a href="#" style="min-height: 52px; border-radius: 14px; background: #ECE8E0; color: #121011; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">ورود به ایستگاه</a>
+        <a href="#" style="min-height: 52px; border-radius: 14px; border: 1px solid #3A3536; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px"><span style="font-weight: 700">{{sel.lessons}}</span><span style="font-size: 10.5px; color: #8E8789">درسنامه و تمرین</span></a>
+      </div>
+    </section>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E31E24","options":["#E31E24","#D7261E","#C81A20"]},"$preview":{"width":390,"height":1120}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: null, closing: false };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#E31E24';
+    const D = [
+      { num: '۰۱', name: 'استخراج ایده', unit: 'معدن', x: 96, y: 62, state: 'on', sub: 'تأیید شد', ox: 285, oy: 80, g: 1, gt: '۴/۴', ls: '۳ درس',
+        desc: 'از میان سال‌ها تجربه، یک رگهٔ پرعیار پیدا می‌شود: پروژه یا درسی که ارزش انتقال دارد.',
+        tip: 'ایده‌ای که در یک جمله نگنجد، هنوز سنگ خام است.' },
+      { num: '۰۲', name: 'خردایش روایت', unit: 'سنگ‌شکن', x: 156, y: 190, state: 'on', sub: 'تأیید شد', ox: 110, oy: 208, g: 1, gt: '۵/۵', ls: '۴ درس',
+        desc: 'روایت آن‌قدر خرد و پالایش می‌شود که فقط اجزای ضروری داستان باقی بماند.',
+        tip: 'جمله‌ای که حذفش چیزی از داستان کم نمی‌کند، باید خرد شود.' },
+      { num: '۰۳', name: 'فایل ارائه', unit: 'جداکنندهٔ الف', x: 256, y: 446, state: 'mid', sub: 'در جریان · ۲ از ۳', ox: 310, oy: 365, g: 0.67, gt: '۲/۳', ls: '۳ درس',
+        desc: 'آنچه روی سه پردهٔ صحنه می‌آید، از ناخالصی جدا می‌شود: فقط تصویر یا عددی که حرف را قوی‌تر کند.',
+        tip: 'هر اسلاید فقط یک عیار دارد: یک عدد، یک تصویر یا یک جمله.' },
+      { num: '۰۴', name: 'زبان بدن', unit: 'جداکنندهٔ ب', x: 141, y: 446, state: 'on', sub: 'تأیید شد', ox: 195, oy: 365, g: 1, gt: '۳/۳', ls: '۳ درس',
+        desc: 'حرکت‌های اضافه جدا می‌شوند و حرکت‌هایی که معنا می‌سازند، تثبیت می‌شوند.',
+        tip: 'دست‌ها ابزار کارند، نه بار اضافه. برای هر ایده، یک حرکت.' },
+      { num: '۰۵', name: 'صدا و لحن', unit: 'جداکنندهٔ پ', x: 26, y: 446, state: 'cur', sub: 'اکنون · ۲ از ۴', ox: 80, oy: 365, g: 0.5, gt: '۲/۴', ls: '۴ درس',
+        desc: 'سرعت، مکث و رسایی صدا تنظیم می‌شود تا حرف تا ردیف آخر سالن برسد.',
+        tip: 'پیش از عدد کلیدی، دو ثانیه توقف کامل. سکوت هم بخشی از خط تولید است.' },
+      { num: '۰۶', name: 'تسلط و مدیریت اضطراب', unit: 'کوره', x: 14, y: 534, state: 'off', sub: 'پس از سه واحد تغلیظ', ox: 195, oy: 502, g: 0, gt: '۰/۴', ls: '۳ درس',
+        desc: 'گرما و فشار، گندله را محکم می‌کند. اضطراب هم اگر مهار شود، به استحکام اجرا تبدیل می‌شود.',
+        tip: 'گرمای اضطراب را حذف نکنید؛ مهارش کنید. کوره همین کار را با گندله می‌کند.' },
+      { num: '۰۷', name: 'اجرای کامل نهایی', unit: 'دیسک گندله‌سازی', x: 40, y: 620, state: 'off', sub: 'گام پایانی', ox: 270, oy: 632, g: 0, gt: '۰/۳', ls: '۲ درس',
+        desc: 'همهٔ اجزا روی دیسک کنار هم می‌چرخند تا ارائه‌ای گرد، یکپارچه و آماده شکل بگیرد.',
+        tip: 'گندلهٔ خوب گرد است: آغاز و پایان سخنرانی باید به هم برسند.' }
+    ];
+    const tag = (st) => 'width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 700; flex-shrink: 0; ' +
+      (st === 'on' ? 'background: #ECE8E0; color: #121011' : st === 'cur' ? 'background: ' + accent + '; color: #FFFFFF' : st === 'mid' ? 'border: 1.5px solid ' + accent + '; color: #ECE8E0' : 'border: 1px solid #5A5456; color: #8E8789');
+    const subS = (st) => 'font-size: 10.5px; white-space: nowrap; color: ' + (st === 'cur' || st === 'mid' ? '#FF8A8D' : '#8E8789');
+    const open = (i) => () => this.setState({ sel: i, closing: false });
+    const stations = D.map((d, i) => ({
+      num: d.num, name: d.name, sub: d.sub, aria: d.name + '، ' + d.sub, open: open(i),
+      tagStyle: tag(d.state), subStyle: subS(d.state),
+      btnStyle: 'position: absolute; left: ' + d.x + 'px; top: ' + d.y + 'px; min-height: 44px; padding: 4px 6px; border: none; background: transparent; display: flex; flex-direction: row-reverse; align-items: center; gap: 8px; cursor: pointer; color: inherit'
+    }));
+    const sel = this.state.sel;
+    const hasSel = sel !== null;
+    let selV = { num: '', name: '', unit: '', sub: '', desc: '', tip: '', grade: '', lessons: '', arc: '', needleRot: '', gaugeAria: '', stateStyle: '' };
+    let panelStyle = '';
+    if (hasSel) {
+      const d = D[sel];
+      const ang = Math.PI * (1 - d.g);
+      const ex = 60 + 46 * Math.cos(ang), ey = 60 - 46 * Math.sin(ang);
+      selV = {
+        num: d.num, name: d.name, unit: d.unit, sub: d.sub, desc: d.desc, tip: d.tip, grade: d.gt, lessons: d.ls,
+        arc: d.g > 0 ? 'M14 60 A46 46 0 0 1 ' + ex.toFixed(1) + ' ' + ey.toFixed(1) : 'M14 60 L14 60',
+        needleRot: 'rotate(' + ((d.g - 0.5) * 180).toFixed(1) + ' 60 60)',
+        gaugeAria: 'عیار ' + d.gt,
+        stateStyle: 'font-size: 11px; font-weight: 700; letter-spacing: 0.5px; color: ' + (d.state === 'cur' || d.state === 'mid' ? '#FF8A8D' : '#8E8789')
+      };
+      panelStyle = 'position: absolute; inset: 0; box-sizing: border-box; padding: 18px 20px 24px; background: rgba(18,16,17,0.86); transform-origin: ' + d.ox + 'px ' + (d.oy + 140) + 'px; display: flex; flex-direction: column';
+    }
+    const recede = hasSel && !this.state.closing;
+    const mapStyle = 'transition: transform 0.42s cubic-bezier(0.2,0.8,0.2,1), opacity 0.42s, filter 0.42s; transform-origin: center 40%; ' +
+      (recede ? 'transform: scale(0.9); opacity: 0.18; filter: blur(3px)' : 'transform: scale(1); opacity: 1; filter: none');
+    return {
+      accent, stations, hasSel, sel: selV, panelStyle, mapStyle,
+      panelClass: this.state.closing ? 'zout' : 'zin',
+      close: () => { this.setState({ closing: true }); setTimeout(() => this.setState({ sel: null, closing: false }), 280); }
+    };
+  }
+}
+</script>
+</body>
+</html>

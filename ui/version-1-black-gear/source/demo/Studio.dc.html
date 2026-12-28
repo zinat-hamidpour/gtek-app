@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<title>استودیو — جلسه، گفتگو و فایل‌های استیج</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F1F0F0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+input::placeholder{color:#8C8687}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; min-height: 1260px; background: #F1F0F0; color: #1C1A1B; font-family: 'Vazirmatn', sans-serif; font-size: 13px; box-sizing: border-box; position: relative; overflow: hidden; padding-bottom: 96px">
+
+  <header style="padding: 16px 18px 12px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <h1 style="margin: 0; font-size: 19px; font-weight: 800">استودیو</h1>
+        <span style="font-size: 11.5px; color: #6B6668">جلسه‌ها، گفتگو و فایل‌های استیج با مربی</span>
+      </div>
+      <a href="#" style="min-height: 38px; padding: 0 12px; border-radius: 12px; background: #221F20; color: #FFFFFF; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="M16 10l5-3v10l-5-3"></path></svg>
+        Meet
+      </a>
+    </div>
+    <div role="tablist" aria-label="بخش‌های استودیو" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: #E4E2E2">
+      <button type="button" role="tab" aria-selected="{{tabs.stage.sel}}" onClick="{{tabs.stage.pick}}" style="{{tabs.stage.style}}">فایل‌های استیج</button>
+      <button type="button" role="tab" aria-selected="{{tabs.chat.sel}}" onClick="{{tabs.chat.pick}}" style="{{tabs.chat.style}}">گفتگو</button>
+      <button type="button" role="tab" aria-selected="{{tabs.sessions.sel}}" onClick="{{tabs.sessions.pick}}" style="{{tabs.sessions.style}}">جلسه‌ها</button>
+    </div>
+  </header>
+
+  <sc-if value="{{isStage}}" hint-placeholder-val="{{ true }}">
+    <section aria-label="فایل‌های استیج" style="padding: 0 18px; display: flex; flex-direction: column; gap: 12px">
+      <div style="border-radius: 20px; background: #221F20; color: #FFFFFF; padding: 16px 14px 14px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <span style="font-size: 12.5px; font-weight: 700">استیج شما</span>
+          <span style="font-size: 11px; color: #BDB8B9">یک پرده را انتخاب کنید</span>
+        </div>
+        <div dir="ltr" style="display: flex; align-items: flex-end; justify-content: center; gap: 10px; height: 150px">
+          <button type="button" onClick="{{screens.left.pick}}" aria-label="پردهٔ چپ" style="{{screens.left.style}}">
+            <span style="font-size: 10.5px; color: #CFEFE3">v2 ✓</span>
+          </button>
+          <button type="button" onClick="{{screens.center.pick}}" aria-label="پردهٔ وسط" style="{{screens.center.style}}">
+            <span style="font-size: 11px; color: #FFFFFF; font-weight: 700">v3</span>
+          </button>
+          <button type="button" onClick="{{screens.right.pick}}" aria-label="پردهٔ راست" style="{{screens.right.style}}">
+            <span style="font-size: 10.5px; color: #D9D5D6">v1</span>
+          </button>
+        </div>
+        <div aria-hidden="true" style="height: 14px; margin: 0 26px; border-radius: 50%; background: #9E1419"></div>
+      </div>
+
+      <div style="border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E0E0; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <div style="display: flex; flex-direction: column">
+            <span style="font-size: 13.5px; font-weight: 700">{{sel.name}}</span>
+            <span style="font-size: 11px; color: #6B6668">{{sel.kind}}</span>
+          </div>
+          <span style="{{sel.badgeStyle}}">{{sel.status}}</span>
+        </div>
+        <div style="display: flex; gap: 6px">
+          <sc-for list="{{sel.versions}}" as="v" hint-placeholder-count="3">
+            <span style="{{v.style}}">{{v.label}}</span>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E0E0; padding: 12px 14px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 13.5px; font-weight: 700">بازخوردها</h2>
+        <sc-for list="{{sel.comments}}" as="c" hint-placeholder-count="2">
+          <div style="display: flex; gap: 10px">
+            <div style="{{c.avatarStyle}}">{{c.initial}}</div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+              <div style="display: flex; align-items: center; gap: 6px">
+                <span style="font-size: 12px; font-weight: 700">{{c.who}}</span>
+                <span style="padding: 1px 7px; border-radius: 6px; background: #EDECEC; font-size: 10.5px; color: #3A3637">{{c.anchor}}</span>
+              </div>
+              <span style="font-size: 12.5px; line-height: 1.9; color: #2A2627">{{c.text}}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <button type="button" style="min-height: 46px; border-radius: 12px; border: none; background: {{accent}}; color: #FFFFFF; font-family: inherit; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path></svg>
+          آپلود نسخهٔ تازه
+        </button>
+        <button type="button" style="min-height: 46px; border-radius: 12px; border: 1px solid #CFCBCC; background: #FFFFFF; color: #1C1A1B; font-family: inherit; font-size: 12.5px; font-weight: 700">پیش‌نمایش کامل استیج</button>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{isChat}}" hint-placeholder-val="{{ false }}">
+    <section aria-label="گفتگو" style="padding: 0 18px; display: flex; flex-direction: column; gap: 12px">
+      <span style="align-self: center; padding: 3px 10px; border-radius: 999px; background: #E4E2E2; font-size: 11px; color: #3A3637">امروز</span>
+      <div style="align-self: flex-start; max-width: 80%; padding: 10px 12px; border-radius: 16px 16px 16px 4px; background: #FFFFFF; border: 1px solid #E2E0E0; font-size: 12.5px; line-height: 1.9">پردهٔ چپ تأیید شد. روی وسط دو نکته گذاشتم؛ قبل از جلسهٔ بعد ببین.</div>
+      <div style="align-self: flex-end; max-width: 80%; padding: 8px 10px; border-radius: 16px 16px 4px 16px; background: #221F20; color: #FFFFFF; display: flex; align-items: center; gap: 10px">
+        <div style="width: 34px; height: 34px; border-radius: 8px; background: {{accent}}; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800">PPT</div>
+        <div style="display: flex; flex-direction: column"><span dir="ltr" style="font-size: 12px; font-weight: 700; text-align: right">center_v3.pptx</span><span style="font-size: 10.5px; color: #BDB8B9">پردهٔ وسط</span></div>
+      </div>
+      <div style="align-self: flex-start; max-width: 80%; padding: 8px 12px; border-radius: 16px 16px 16px 4px; background: #FFFFFF; border: 1px solid #E2E0E0; display: flex; align-items: center; gap: 10px">
+        <button type="button" aria-label="پخش پیام صوتی" style="width: 32px; height: 32px; border-radius: 50%; border: none; background: #221F20; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></button>
+        <div aria-hidden="true" style="display: flex; align-items: center; gap: 3px; height: 22px">
+          <span style="width: 3px; height: 8px; border-radius: 2px; background: #221F20"></span><span style="width: 3px; height: 16px; border-radius: 2px; background: #221F20"></span><span style="width: 3px; height: 20px; border-radius: 2px; background: #221F20"></span><span style="width: 3px; height: 11px; border-radius: 2px; background: #221F20"></span><span style="width: 3px; height: 17px; border-radius: 2px; background: #CFCBCC"></span><span style="width: 3px; height: 9px; border-radius: 2px; background: #CFCBCC"></span><span style="width: 3px; height: 14px; border-radius: 2px; background: #CFCBCC"></span><span style="width: 3px; height: 6px; border-radius: 2px; background: #CFCBCC"></span>
+        </div>
+        <span dir="ltr" style="font-size: 11px; color: #6B6668">0:42</span>
+      </div>
+      <div style="margin-top: 6px; display: flex; align-items: center; gap: 8px">
+        <button type="button" aria-label="پیوست فایل" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; border: 1px solid #CFCBCC; background: #FFFFFF; color: #3A3637; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12l-8.5 8.5a5 5 0 0 1-7-7L14 5a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 8"></path></svg></button>
+        <label for="msg" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">پیام</label>
+        <input id="msg" type="text" placeholder="پیام به مربی…" style="flex: 1; min-width: 0; min-height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid #CFCBCC; background: #FFFFFF; color: #1C1A1B; padding: 0 12px; font-family: inherit; font-size: 13px">
+        <button type="button" aria-label="ضبط پیام صوتی" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: none; background: {{accent}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{isSessions}}" hint-placeholder-val="{{ false }}">
+    <section aria-label="جلسه‌ها" style="padding: 0 18px; display: flex; flex-direction: column; gap: 10px">
+      <div style="border-radius: 16px; background: #221F20; color: #FFFFFF; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <span style="font-size: 11px; color: #BDB8B9">جلسهٔ بعد</span>
+          <span style="font-size: 11px; color: #BDB8B9">[سه‌شنبه — ۱۸:۰۰]</span>
+        </div>
+        <span style="font-size: 14px; font-weight: 700">صدا و لحن · مرور پردهٔ وسط</span>
+        <ul style="margin: 0; padding-right: 18px; font-size: 12px; line-height: 2; color: #D9D5D6">
+          <li>بازبینی نسخهٔ ۳ پردهٔ وسط</li>
+          <li>تمرین مکث پیش از جملهٔ کلیدی</li>
+        </ul>
+        <a href="#" style="min-height: 42px; border-radius: 12px; background: {{accent}}; display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 700">ورود به Google Meet</a>
+      </div>
+      <h2 style="margin: 6px 0 0; font-size: 13.5px; font-weight: 700">جلسه‌های گذشته</h2>
+      <div style="border-radius: 14px; background: #FFFFFF; border: 1px solid #E2E0E0; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px">
+        <div style="display: flex; justify-content: space-between"><span style="font-size: 12.5px; font-weight: 700">زبان بدن · جلسهٔ ۲</span><span style="font-size: 11px; color: #6B6668">[تاریخ]</span></div>
+        <span style="font-size: 11.5px; color: #6B6668">یادداشت مربی: [خلاصهٔ جلسه]</span>
+      </div>
+      <div style="border-radius: 14px; background: #FFFFFF; border: 1px solid #E2E0E0; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px">
+        <div style="display: flex; justify-content: space-between"><span style="font-size: 12.5px; font-weight: 700">روایت · جلسهٔ ۳</span><span style="font-size: 11px; color: #6B6668">[تاریخ]</span></div>
+        <span style="font-size: 11.5px; color: #6B6668">یادداشت مربی: [خلاصهٔ جلسه]</span>
+      </div>
+    </section>
+  </sc-if>
+
+  <nav aria-label="منوی اصلی" style="position: absolute; bottom: 0; left: 0; right: 0; height: 70px; background: #FFFFFF; border-top: 1px solid #E2E0E0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; color: #6B6668">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"></circle><circle cx="18" cy="5" r="2"></circle><path d="M8 19h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"></path></svg>
+      مسیر
+    </a>
+    <a href="Studio.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 700; color: #B3161B">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="4" height="10" rx="1"></rect><rect x="8" y="5" width="8" height="14" rx="1"></rect><rect x="18" y="7" width="4" height="10" rx="1"></rect></svg>
+      استودیو
+    </a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; color: #6B6668">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"></path><path d="M9 20v-6h6v6"></path></svg>
+      تالار
+    </a>
+    <a href="Onboarding.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; color: #6B6668">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>
+      پروفایل
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E31E24","options":["#E31E24","#C81A20","#B3161B"]},"$preview":{"width":390,"height":1260}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'stage', screen: 'center' };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#E31E24';
+    const tab = this.state.tab;
+    const screen = this.state.screen;
+    const tabStyle = (on) => 'min-height: 38px; border-radius: 10px; border: none; font-family: inherit; font-size: 12px; font-weight: 700; ' + (on ? 'background: #FFFFFF; color: #1C1A1B; box-shadow: 0 1px 3px rgba(0,0,0,0.12)' : 'background: transparent; color: #5E595A');
+    const mkTab = (id) => ({ sel: tab === id ? 'true' : 'false', style: tabStyle(tab === id), pick: () => this.setState({ tab: id }) });
+    const side = (on, border) => 'width: 54px; height: 128px; box-sizing: border-box; border-radius: 6px; background: #1B2A6B; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; cursor: pointer; border: ' + border + ';' + (on ? ' outline: 3px solid ' + accent + '; outline-offset: 3px' : '');
+    const screens = {
+      left: { style: side(screen === 'left', '2px solid #2FB59A'), pick: () => this.setState({ screen: 'left' }) },
+      center: { style: 'flex: 1; max-width: 190px; height: 150px; box-sizing: border-box; border-radius: 8px; background: #1B2A6B; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid #4A5A9E;' + (screen === 'center' ? ' outline: 3px solid ' + accent + '; outline-offset: 3px' : ''), pick: () => this.setState({ screen: 'center' }) },
+      right: { style: side(screen === 'right', '2px dashed #6E78A8'), pick: () => this.setState({ screen: 'right' }) }
+    };
+    const pill = (on) => 'padding: 3px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; ' + (on ? 'background: #221F20; color: #FFFFFF' : 'background: #EDECEC; color: #3A3637');
+    const badge = (bg, fg) => 'padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: ' + bg + '; color: ' + fg;
+    const coach = 'width: 30px; height: 30px; border-radius: 50%; background: #221F20; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0';
+    const me = 'width: 30px; height: 30px; border-radius: 50%; background: #FCE8E9; color: #B3161B; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0';
+    const data = {
+      left: { name: 'پردهٔ چپ', kind: 'تصویر · عمودی', status: 'تأیید شد', badgeStyle: badge('#E3F5EE', '#17694E'),
+        versions: [{ label: 'v1', style: pill(false) }, { label: 'v2', style: pill(true) }],
+        comments: [{ who: 'زینت حمیدپور', initial: 'ز', avatarStyle: coach, anchor: 'v2', text: 'همین خوب است. تأیید.' }] },
+      center: { name: 'پردهٔ وسط', kind: 'پاورپوینت · ۹ اسلاید', status: '۲ بازخورد', badgeStyle: badge('#FCE8E9', '#B3161B'),
+        versions: [{ label: 'v1', style: pill(false) }, { label: 'v2', style: pill(false) }, { label: 'v3', style: pill(true) }],
+        comments: [
+          { who: 'زینت حمیدپور', initial: 'ز', avatarStyle: coach, anchor: 'اسلاید ۴', text: 'عدد اصلی را تنها و بزرگ روی اسلاید بگذار؛ توضیحش را خودت بگو.' },
+          { who: 'زینت حمیدپور', initial: 'ز', avatarStyle: coach, anchor: 'اسلاید ۷', text: 'این عکس با جملهٔ پایانی‌ات هم‌زمان بیاید.' },
+          { who: 'شما', initial: 'س', avatarStyle: me, anchor: 'اسلاید ۴', text: 'باشه، در نسخهٔ ۴ اعمال می‌کنم.' }
+        ] },
+      right: { name: 'پردهٔ راست', kind: 'ویدیو · عمودی', status: 'در صف بازبینی', badgeStyle: badge('#EDECEC', '#3A3637'),
+        versions: [{ label: 'v1', style: pill(true) }],
+        comments: [] }
+    };
+    return {
+      accent,
+      tabs: { stage: mkTab('stage'), chat: mkTab('chat'), sessions: mkTab('sessions') },
+      isStage: tab === 'stage', isChat: tab === 'chat', isSessions: tab === 'sessions',
+      screens,
+      sel: data[screen]
+    };
+  }
+}
+</script>
+</body>
+</html>

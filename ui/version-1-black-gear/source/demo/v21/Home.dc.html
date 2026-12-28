@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<title>نسخهٔ ۲.۱ — خانه: صحنه و میز نور</title>
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#121011}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+@keyframes lampOn{0%{opacity:.15;box-shadow:none}35%{opacity:1}45%{opacity:.5}60%,100%{opacity:1;box-shadow:0 0 18px 4px rgba(242,181,68,.55)}}
+.lampOn{animation:lampOn 900ms cubic-bezier(.2,0,0,1) both}
+@keyframes lampMid{0%{opacity:.15}50%{opacity:.7}65%{opacity:.4}100%{opacity:1}}
+.lampMid{animation:lampMid 900ms cubic-bezier(.2,0,0,1) both}
+@keyframes beamOn{from{opacity:0}to{opacity:.14}}
+.beamOn{animation:beamOn 900ms ease-out both}
+@keyframes beamMid{from{opacity:0}to{opacity:.06}}
+.beamMid{animation:beamMid 900ms ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.rise{animation:rise 480ms cubic-bezier(.2,0,0,1) both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.grow{transform-origin:bottom;animation:grow 700ms cubic-bezier(.2,0,0,1) both}
+@keyframes knobIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.knobIn{animation:knobIn 320ms cubic-bezier(.2,0,0,1) both}
+@keyframes meter{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.meter{transform-origin:right;animation:meter 900ms cubic-bezier(.2,0,0,1) both}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.3}}
+.live{animation:breathe 2.4s ease-in-out infinite}
+.press{transition:transform 120ms cubic-bezier(.2,0,0,1)}
+.press:active{transform:scale(.98)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; min-height: 1180px; background: #121011; color: #F2EFEF; font-family: 'Vazirmatn', sans-serif; font-size: 14px; box-sizing: border-box; position: relative; overflow: hidden; padding-bottom: 96px">
+
+  <header style="height: 72px; padding: 0 16px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between">
+    <img src="/_blob/d71907fefc4b13b803138855be37bf4b" alt="G.TEK" style="height: 22px; width: auto; display: block">
+    <a href="#" aria-label="پروفایل" class="press" style="width: 44px; height: 44px; border-radius: 50%; background: #242022; border: 1px solid #2F2A2C; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">س</a>
+  </header>
+
+  <section aria-label="صحنهٔ شما" style="margin: 0 12px; border-radius: 20px; background: #0D0B0C; border: 1px solid #2F2A2C; overflow: hidden">
+    <div aria-hidden="true" dir="ltr" style="position: relative; height: 240px">
+      <sc-for list="{{beams}}" as="b" hint-placeholder-count="5">
+        <div class="{{b.cls}}" style="{{b.style}}"></div>
+      </sc-for>
+      <div style="position: absolute; top: 66px; left: 44px; width: 56px; height: 96px; box-sizing: border-box; border-radius: 3px; background: #17151A; border: 1px solid #2F2A2C"></div>
+      <div style="position: absolute; top: 62px; left: 108px; width: 150px; height: 104px; box-sizing: border-box; border-radius: 3px; background: #17151A; border: 1px solid #2F2A2C; display: flex; align-items: center; justify-content: center">
+        <img src="/_blob/d71907fefc4b13b803138855be37bf4b" alt="" style="width: 84px; height: auto; opacity: 0.8">
+      </div>
+      <div style="position: absolute; top: 66px; left: 266px; width: 56px; height: 96px; box-sizing: border-box; border-radius: 3px; background: #17151A; border: 1px solid #2F2A2C"></div>
+      <div style="position: absolute; left: 40px; right: 40px; bottom: 10px; height: 44px; border-radius: 50%; background: #2A1012"></div>
+      <div style="position: absolute; left: 18px; bottom: 26px; display: flex; flex-direction: column; align-items: center; gap: 0">
+        <span style="font-family: 'Vazirmatn', sans-serif; font-size: 26px; font-weight: 800; line-height: 1; letter-spacing: 0.02em; color: #E31E24; text-shadow: 2px 2px 0 #7A0F12, 3px 3px 0 #4A090B">GTEK</span>
+        <span style="width: 78px; height: 3px; margin-top: 2px; border-radius: 1px; background: #2F2A2C"></span>
+      </div>
+      <div style="position: absolute; left: 108px; right: 108px; bottom: 18px; height: 26px; border-radius: 50%; background: #E31E24; opacity: 0.9"></div>
+      <svg style="position: absolute; left: 171px; bottom: 28px" width="24" height="70" viewBox="0 0 24 70" fill="#0A0909"><rect x="6" y="2" width="12" height="20" rx="6"></rect><rect x="11" y="22" width="2.4" height="42"></rect><ellipse cx="12" cy="66" rx="9" ry="2.6"></ellipse></svg>
+      <div style="position: absolute; top: 20px; left: 16px; right: 16px; height: 4px; border-radius: 2px; background: #2F2A2C"></div>
+      <sc-for list="{{lamps}}" as="l" hint-placeholder-count="7">
+        <div class="{{l.cls}}" style="{{l.style}}"></div>
+      </sc-for>
+    </div>
+    <div style="padding: 16px; border-top: 1px solid #2F2A2C; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 0">
+        <span style="font-size: 40px; font-weight: 800; line-height: 1.2">[۴۲]</span>
+        <span style="font-size: 14px; color: #B5AEAF">روز تا دایرهٔ سرخ</span>
+      </div>
+      <div style="width: 136px; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <span style="font-size: 12px; color: #8F8789">روشنایی صحنه</span>
+          <span style="font-size: 20px; font-weight: 700; color: #F2B544">۴۳٪</span>
+        </div>
+        <div style="height: 4px; border-radius: 2px; background: #2F2A2C; overflow: hidden">
+          <div class="{{c.meter}}" style="width: 43%; height: 4px; border-radius: 2px; background: #F2B544; margin-right: 0; animation-delay: 500ms"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="نشانهٔ بعدی" class="{{c.rise}}" style="margin: 24px 12px 0; border-radius: 14px; background: #1B1819; border: 1px solid #2F2A2C; padding: 16px; display: flex; flex-direction: column; gap: 12px; animation-delay: 250ms">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="display: flex; align-items: center; gap: 8px">
+        <span class="{{c.live}}" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #E31E24; box-shadow: 0 0 8px rgba(227,30,36,.9)"></span>
+        <span dir="ltr" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #FF6B6F">LIVE · CUE 05</span>
+      </span>
+      <span style="font-size: 12px; color: #8F8789">مرحلهٔ ۵ از ۷</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h2 style="margin: 0; font-size: 20px; font-weight: 700; line-height: 1.6">صدا و لحن</h2>
+      <span style="font-size: 14px; color: #B5AEAF">جلسهٔ بعد با مربی: [سه‌شنبه ۱۸:۰۰]</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; font-size: 12px">
+        <span style="color: #8F8789">شرط‌های روشن شدن این نور</span>
+        <span style="color: #F2EFEF; font-weight: 700">۲ از ۴</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px">
+        <div style="height: 4px; border-radius: 2px; background: #F2B544"></div>
+        <div style="height: 4px; border-radius: 2px; background: #F2B544"></div>
+        <div style="height: 4px; border-radius: 2px; background: #2F2A2C"></div>
+        <div style="height: 4px; border-radius: 2px; background: #2F2A2C"></div>
+      </div>
+    </div>
+    <a href="../v2/Cue.dc.html" class="press" style="min-height: 48px; border-radius: 10px; background: #E31E24; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 700">
+      ادامهٔ این مرحله
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+  </section>
+
+  <section aria-label="میز نور" class="{{c.rise}}" style="margin: 24px 12px 0; border-radius: 14px; background: #1B1819; border: 1px solid #2F2A2C; padding: 16px 12px; display: flex; flex-direction: column; gap: 16px; animation-delay: 330ms">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px">
+      <h2 style="margin: 0; font-size: 20px; font-weight: 700">میز نور</h2>
+      <span style="font-size: 12px; color: #8F8789">۳ از ۷ نور روشن</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 0">
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 4px">
+        <div style="grid-column: 3 / 7; margin: 0 8px 8px; height: 12px; border: 1px solid #4A4446; border-bottom: none; border-radius: 6px 6px 0 0; display: flex; justify-content: center">
+          <span style="margin-top: -10px; padding: 0 8px; background: #1B1819; font-size: 12px; color: #B5AEAF">هم‌زمان</span>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 4px">
+        <sc-for list="{{faders}}" as="f" hint-placeholder-count="7">
+          <a href="{{f.href}}" aria-label="{{f.aria}}" style="{{f.colStyle}}">
+            <span dir="ltr" style="{{f.codeStyle}}">{{f.code}}</span>
+            <div style="position: relative; width: 28px; height: 128px">
+              <div style="position: absolute; left: 12px; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: #2F2A2C"></div>
+              <div class="{{f.fillCls}}" style="{{f.fillStyle}}"></div>
+              <div class="{{f.knobCls}}" style="{{f.knobStyle}}"></div>
+            </div>
+            <span style="font-size: 12px; color: #B5AEAF; text-align: center; line-height: 1.5">{{f.label}}</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; justify-content: center; gap: 16px; padding-top: 12px; border-top: 1px solid #2F2A2C; font-size: 12px; color: #B5AEAF">
+      <span style="display: flex; align-items: center; gap: 4px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: #F2B544"></span>روشن</span>
+      <span style="display: flex; align-items: center; gap: 4px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: #8A6726"></span>در جریان</span>
+      <span style="display: flex; align-items: center; gap: 4px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: #4A4446"></span>خاموش</span>
+      <span style="display: flex; align-items: center; gap: 4px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #E31E24"></span>اکنون</span>
+    </div>
+  </section>
+
+  <a href="#" class="{{c.rise}}" style="margin: 16px 12px 0; min-height: 56px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; background: #1B1819; border: 1px solid #2F2A2C; display: flex; align-items: center; justify-content: space-between; animation-delay: 410ms">
+    <span style="display: flex; flex-direction: column">
+      <span style="font-size: 14px; font-weight: 700">برگهٔ کامل نشانه‌ها</span>
+      <span style="font-size: 12px; color: #8F8789">جزئیات هر هفت مرحله و یادداشت‌های مربی</span>
+    </span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8F8789" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+  </a>
+
+  <nav aria-label="منوی اصلی" style="position: absolute; bottom: 0; left: 0; right: 0; height: 72px; background: #161314; border-top: 1px solid #2F2A2C; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+    <a href="Home.dc.html" aria-current="page" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 700; color: #F2EFEF">
+      <span aria-hidden="true" style="position: absolute; top: -1px; width: 28px; height: 2px; border-radius: 1px; background: #E31E24"></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18"></path><path d="M7 4v3M12 4v3M17 4v3"></path><path d="M12 7l-5 13h10z"></path></svg>
+      صحنه
+    </a>
+    <a href="../Studio.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; color: #8F8789">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="4" height="10" rx="1"></rect><rect x="8" y="5" width="8" height="14" rx="1"></rect><rect x="18" y="7" width="4" height="10" rx="1"></rect></svg>
+      استودیو
+    </a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; color: #8F8789">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"></path><path d="M9 20v-6h6v6"></path></svg>
+      تالار
+    </a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; color: #8F8789">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>
+      پروفایل
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true},"$preview":{"width":390,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const m = this.props.motion ?? true;
+    const c = { rise: m ? 'rise' : '', meter: m ? 'meter' : '', live: m ? 'live' : '' };
+    const steps = [
+      { code: 'Q1', label: 'ایده', full: 'تصویب ایده', state: 'on', v: 1 },
+      { code: 'Q2', label: 'روایت', full: 'روایت نهایی', state: 'on', v: 1 },
+      { code: 'Q3', label: 'فایل', full: 'طراحی فایل ارائه', state: 'mid', v: 0.66 },
+      { code: 'Q4', label: 'بدن', full: 'زبان بدن', state: 'on', v: 1 },
+      { code: 'Q5', label: 'صدا', full: 'صدا و لحن', state: 'mid', v: 0.5, focus: true },
+      { code: 'Q6', label: 'آرامش', full: 'آرامش روی صحنه', state: 'off', v: 0 },
+      { code: 'Q7', label: 'اجرا', full: 'اجرای کامل نهایی', state: 'off', v: 0 }
+    ];
+    const stateName = { on: 'روشن', mid: 'در جریان', off: 'خاموش' };
+    const lamps = steps.map((s, i) => {
+      const cx = 333 - i * 50;
+      const d = 300 + i * 90;
+      const base = 'position: absolute; top: 24px; left: ' + (cx - 14) + 'px; width: 28px; height: 14px; box-sizing: border-box; border-radius: 0 0 8px 8px; animation-delay: ' + d + 'ms; ';
+      const look = s.state === 'on' ? 'background: #F2B544; box-shadow: 0 0 18px 4px rgba(242,181,68,.55)' : s.state === 'mid' ? 'background: #3A2A12; border: 2px solid #F2B544' : 'background: #1B1819; border: 1px solid #4A4446';
+      const cls = !m ? '' : s.state === 'on' ? 'lampOn' : s.state === 'mid' ? 'lampMid' : '';
+      return { cls, style: base + look };
+    });
+    const beams = steps.map((s, i) => ({ s, i })).filter((x) => x.s.state !== 'off').map((x) => {
+      const cx = 333 - x.i * 50;
+      const on = x.s.state === 'on';
+      return {
+        cls: m ? (on ? 'beamOn' : 'beamMid') : '',
+        style: 'position: absolute; top: 38px; left: ' + (cx - 56) + 'px; width: 112px; height: 190px; background: #F2B544; clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); opacity: ' + (on ? 0.14 : 0.06) + '; animation-delay: ' + (380 + x.i * 90) + 'ms'
+      };
+    });
+    const faders = steps.map((s, i) => {
+      const h = Math.round(128 * s.v);
+      const kb = Math.max(0, Math.min(112, h - 8));
+      const fillColor = s.state === 'on' ? '#F2B544' : '#8A6726';
+      const knobLook = s.state === 'on' ? 'background: #F2B544; border: none' : s.state === 'mid' ? 'background: #242022; border: 2px solid #F2B544' : 'background: #2F2A2C; border: 1px solid #4A4446';
+      return {
+        code: s.code, label: s.label,
+        aria: s.code + ' · ' + s.full + ' · ' + stateName[s.state],
+        href: s.focus ? '../v2/Cue.dc.html' : '#',
+        colStyle: 'min-height: 44px; padding: 8px 0; border-radius: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; ' + (s.focus ? 'background: #241416; box-shadow: inset 0 0 0 1px rgba(227,30,36,.55)' : ''),
+        codeStyle: "font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: " + (s.focus ? '#FF6B6F' : '#8F8789'),
+        fillCls: m && h > 0 ? 'grow' : '',
+        fillStyle: 'position: absolute; left: 12px; bottom: 0; width: 4px; border-radius: 2px; height: ' + h + 'px; background: ' + fillColor + '; animation-delay: ' + (450 + i * 60) + 'ms',
+        knobCls: m ? 'knobIn' : '',
+        knobStyle: 'position: absolute; left: 0; width: 28px; height: 16px; box-sizing: border-box; border-radius: 4px; bottom: ' + kb + 'px; ' + knobLook + '; box-shadow: 0 2px 6px rgba(0,0,0,.6); animation-delay: ' + (800 + i * 60) + 'ms'
+      };
+    });
+    return { c, lamps, beams, faders };
+  }
+}
+</script>
+</body>
+</html>

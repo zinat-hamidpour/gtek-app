@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<title>نسخهٔ ۲.۱ — پایه‌های طراحی</title>
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#121011}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+@keyframes lampLoop{0%,8%{opacity:.18;box-shadow:none}22%{opacity:1;box-shadow:0 0 18px 4px rgba(242,181,68,.55)}28%{opacity:.55}36%,80%{opacity:1;box-shadow:0 0 18px 4px rgba(242,181,68,.55)}100%{opacity:.18;box-shadow:none}}
+.d-lamp{animation:lampLoop 3.2s cubic-bezier(.2,0,0,1) infinite}
+@keyframes growLoop{0%,10%{transform:scaleY(0)}45%,85%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.d-grow{transform-origin:bottom;animation:growLoop 3.2s cubic-bezier(.2,0,0,1) infinite}
+@keyframes riseLoop{0%,10%{opacity:0;transform:translateY(12px)}35%,85%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+.d-rise{animation:riseLoop 3.2s cubic-bezier(.2,0,0,1) infinite}
+.d-rise2{animation:riseLoop 3.2s cubic-bezier(.2,0,0,1) 80ms infinite}
+.d-rise3{animation:riseLoop 3.2s cubic-bezier(.2,0,0,1) 160ms infinite}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.3}}
+.d-live{animation:breathe 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div dir="rtl" style="width: 1280px; min-height: 1620px; box-sizing: border-box; padding: 64px; background: #121011; color: #F2EFEF; font-family: 'Vazirmatn', sans-serif; font-size: 14px; display: flex; flex-direction: column; gap: 48px">
+
+  <header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid #2F2A2C">
+    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #F2B544" dir="ltr">GTEK / FOUNDATIONS / v2.1</span>
+      <h1 style="margin: 0; font-size: 40px; font-weight: 800; line-height: 1.4">پایه‌های طراحی</h1>
+      <p style="margin: 0; font-size: 16px; line-height: 1.9; color: #B5AEAF">مخاطب: مهندسان ۳۵ تا ۵۵ ساله. زبان طراحی: میز نورِ یک سالن؛ دقیق، کم‌حرف، و نوری که فقط وقتی کاری واقعاً انجام شده روشن می‌شود. هر چیزی روی صفحه یک کار دارد، و هر حرکت یک دلیل.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: #8F8789; text-align: left" dir="ltr">
+      <span style="font-family: 'IBM Plex Mono', monospace">type · Vazirmatn + IBM Plex Mono</span>
+      <span style="font-family: 'IBM Plex Mono', monospace">grid · 4 / 8 px</span>
+      <span style="font-family: 'IBM Plex Mono', monospace">motion · 120–900 ms</span>
+    </div>
+  </header>
+
+  <section aria-label="رنگ" style="display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; align-items: baseline; gap: 16px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8F8789" dir="ltr">01</span>
+      <h2 style="margin: 0; font-size: 28px; font-weight: 800">رنگ: هر رنگ یک نقش</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 14px; font-weight: 700">{{g.name}}</span>
+          <sc-for list="{{g.items}}" as="s" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 10px; background: #1B1819; border: 1px solid #2F2A2C">
+              <div style="{{s.chip}}"></div>
+              <div style="display: flex; flex-direction: column; gap: 0; min-width: 0">
+                <span style="font-size: 14px; font-weight: 700">{{s.role}}</span>
+                <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8F8789" dir="ltr">{{s.token}} · {{s.hex}}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+      <div style="padding: 16px; border-radius: 14px; background: #1B1819; border: 1px solid #2F2A2C; display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 14px; font-weight: 700; color: #F2B544">نور تنگستن = انجام شده</span>
+        <span style="font-size: 14px; line-height: 1.9; color: #B5AEAF">نور گرم یعنی مربی مرحله را تأیید کرده. نیمه‌روشن یعنی در جریان. هیچ‌جای دیگر از این رنگ استفاده نمی‌شود.</span>
+      </div>
+      <div style="padding: 16px; border-radius: 14px; background: #1B1819; border: 1px solid #2F2A2C; display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 14px; font-weight: 700; color: #FF6B6F">سرخ = اقدام و تمرکز</span>
+        <span style="font-size: 14px; line-height: 1.9; color: #B5AEAF">رنگ برند. در هر صفحه فقط یک دکمهٔ اصلی و یک «اکنون». دایرهٔ سرخ صحنه هم از همین است.</span>
+      </div>
+      <div style="padding: 16px; border-radius: 14px; background: #F3F1EE; color: #1C1A1B; display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 14px; font-weight: 700">کاغذ = برگهٔ کارگردان</span>
+        <span style="font-size: 14px; line-height: 1.9; color: #5E595B">هر جا محتوای خواندنی و طولانی است (درسنامه، برگهٔ نشانه)، صحنه تاریک کنار می‌رود و کاغذ می‌آید.</span>
+      </div>
+    </div>
+  </section>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px">
+    <section aria-label="تایپوگرافی" style="display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; align-items: baseline; gap: 16px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8F8789" dir="ltr">02</span>
+        <h2 style="margin: 0; font-size: 28px; font-weight: 800">تایپ: شش پله، نه بیشتر</h2>
+      </div>
+      <div style="display: flex; flex-direction: column; border-top: 1px solid #2F2A2C">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #2F2A2C">
+          <span style="font-size: 40px; font-weight: 800; line-height: 1.3">۴۲ روز</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8F8789" dir="ltr">display · 40 / 800</span>
+        </div>
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #2F2A2C">
+          <span style="font-size: 28px; font-weight: 800; line-height: 1.5">صدا و لحن</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8F8789" dir="ltr">title · 28 / 800</span>
+        </div>
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #2F2A2C">
+          <span style="font-size: 20px; font-weight: 700; line-height: 1.6">میز نور</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8F8789" dir="ltr">heading · 20 / 700</span>
+        </div>
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #2F2A2C">
+          <span style="font-size: 16px; line-height: 1.9">صدایی که بی‌میکروفون تا ردیف آخر برسد.</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8F8789" dir="ltr">body · 16 / 400</span>
+        </div>
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #2F2A2C">
+          <span style="font-size: 14px; font-weight: 500; line-height: 1.8">جلسهٔ بعد: سه‌شنبه ۱۸:۰۰</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8F8789" dir="ltr">label · 14 / 500</span>
+        </div>
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #2F2A2C">
+          <span style="font-size: 12px; color: #B5AEAF">۳ از ۷ نور روشن · <span style="font-family: 'IBM Plex Mono', monospace; color: #F2B544" dir="ltr">CUE 05</span></span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8F8789" dir="ltr">caption · 12 · min</span>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 14px; line-height: 1.9; color: #B5AEAF">کوچک‌ترین متن ۱۲ است. حروف فارسی در اندازهٔ ریز زودتر از لاتین ناخوانا می‌شوند، به‌خصوص برای چشم بالای چهل. کدهای فنی (CUE 05، REC) با قلم Mono و لاتین می‌آیند؛ شمارش‌ها فارسی می‌مانند.</p>
+    </section>
+
+    <section aria-label="فاصله و گوشه" style="display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; align-items: baseline; gap: 16px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8F8789" dir="ltr">03</span>
+        <h2 style="margin: 0; font-size: 28px; font-weight: 800">فاصله و گوشه</h2>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{space}}" as="sp" hint-placeholder-count="7">
+          <div style="display: flex; align-items: center; gap: 16px">
+            <span style="width: 56px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8F8789" dir="ltr">{{sp.label}}</span>
+            <div style="{{sp.bar}}"></div>
+            <span style="font-size: 12px; color: #B5AEAF">{{sp.use}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 8px">
+        <sc-for list="{{radii}}" as="r" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start">
+            <div style="{{r.box}}"></div>
+            <span style="font-size: 12px; color: #B5AEAF">{{r.use}} <span style="font-family: 'IBM Plex Mono', monospace; color: #8F8789" dir="ltr">{{r.label}}</span></span>
+          </div>
+        </sc-for>
+      </div>
+      <p style="margin: 0; font-size: 14px; line-height: 1.9; color: #B5AEAF">همهٔ فاصله‌ها مضرب ۴ هستند. حاشیهٔ صفحه ۱۶، فاصلهٔ بخش‌ها ۲۴ یا ۳۲. ناحیهٔ لمس هیچ دکمه‌ای کمتر از ۴۴ نیست.</p>
+    </section>
+  </div>
+
+  <section aria-label="حرکت" style="display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; align-items: baseline; gap: 16px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8F8789" dir="ltr">04</span>
+      <h2 style="margin: 0; font-size: 28px; font-weight: 800">حرکت: مثل دستگاه، نه مثل بازی</h2>
+    </div>
+    <p style="margin: 0; max-width: 820px; font-size: 16px; line-height: 1.9; color: #B5AEAF">حرکت اینجا اطلاعات می‌دهد: «این تأیید شد»، «این زنده است»، «این از آن‌جا آمد». هیچ چیز نمی‌پرد، نمی‌چرخد یا کش نمی‌آید. منحنی همه یکی است و هیچ حرکتی بیش از ۹۰۰ میلی‌ثانیه طول نمی‌کشد. اگر کاربر «کاهش حرکت» را در گوشی روشن کرده باشد، همه خاموش می‌شوند.</p>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+
+      <div style="border-radius: 14px; background: #1B1819; border: 1px solid #2F2A2C; overflow: hidden; display: flex; flex-direction: column">
+        <div style="height: 140px; background: #0D0B0C; position: relative" aria-hidden="true">
+          <div style="position: absolute; top: 24px; left: 24px; right: 24px; height: 4px; border-radius: 2px; background: #2F2A2C"></div>
+          <div class="d-lamp" style="position: absolute; top: 28px; left: calc(50% - 16px); width: 32px; height: 16px; border-radius: 0 0 8px 8px; background: #F2B544"></div>
+        </div>
+        <div style="padding: 16px; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 16px; font-weight: 700">گرم شدن نور</span>
+          <span style="font-size: 14px; line-height: 1.8; color: #B5AEAF">وقتی مرحله تأیید می‌شود. یک لرزش کوتاه مثل لامپ تنگستن، بعد ثابت.</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8F8789" dir="ltr">900ms · ease-out</span>
+        </div>
+      </div>
+
+      <div style="border-radius: 14px; background: #1B1819; border: 1px solid #2F2A2C; overflow: hidden; display: flex; flex-direction: column">
+        <div style="height: 140px; background: #0D0B0C; display: flex; align-items: flex-end; justify-content: center; gap: 16px; padding-bottom: 24px; box-sizing: border-box" aria-hidden="true">
+          <div style="width: 4px; height: 92px; border-radius: 2px; background: #2F2A2C; display: flex; align-items: flex-end"><div class="d-grow" style="width: 4px; height: 92px; border-radius: 2px; background: #F2B544"></div></div>
+          <div style="width: 4px; height: 92px; border-radius: 2px; background: #2F2A2C; display: flex; align-items: flex-end"><div class="d-grow" style="width: 4px; height: 56px; border-radius: 2px; background: #8A6726"></div></div>
+          <div style="width: 4px; height: 92px; border-radius: 2px; background: #2F2A2C; display: flex; align-items: flex-end"><div class="d-grow" style="width: 4px; height: 76px; border-radius: 2px; background: #F2B544"></div></div>
+        </div>
+        <div style="padding: 16px; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 16px; font-weight: 700">بالا آمدن فیدر</span>
+          <span style="font-size: 14px; line-height: 1.8; color: #B5AEAF">هنگام باز شدن خانه، فیدرها از صفر تا مقدار واقعی بالا می‌آیند.</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8F8789" dir="ltr">700ms · stagger 60ms</span>
+        </div>
+      </div>
+
+      <div style="border-radius: 14px; background: #1B1819; border: 1px solid #2F2A2C; overflow: hidden; display: flex; flex-direction: column">
+        <div style="height: 140px; background: #0D0B0C; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px" aria-hidden="true">
+          <div class="d-rise" style="height: 24px; border-radius: 6px; background: #242022"></div>
+          <div class="d-rise2" style="height: 24px; border-radius: 6px; background: #242022"></div>
+          <div class="d-rise3" style="height: 24px; width: 60%; border-radius: 6px; background: #242022"></div>
+        </div>
+        <div style="padding: 16px; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 16px; font-weight: 700">ورود محتوا</span>
+          <span style="font-size: 14px; line-height: 1.8; color: #B5AEAF">کارت‌ها ۱۲ پیکسل از پایین با محو شدن وارد می‌شوند، پشت سر هم.</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8F8789" dir="ltr">480ms · stagger 80ms</span>
+        </div>
+      </div>
+
+      <div style="border-radius: 14px; background: #1B1819; border: 1px solid #2F2A2C; overflow: hidden; display: flex; flex-direction: column">
+        <div style="height: 140px; background: #0D0B0C; display: flex; align-items: center; justify-content: center; gap: 8px" aria-hidden="true">
+          <span class="d-live" style="width: 10px; height: 10px; border-radius: 50%; background: #E31E24; box-shadow: 0 0 10px rgba(227,30,36,.9)"></span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #F2EFEF" dir="ltr">LIVE · CUE 05</span>
+        </div>
+        <div style="padding: 16px; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 16px; font-weight: 700">نشانگر «اکنون»</span>
+          <span style="font-size: 14px; line-height: 1.8; color: #B5AEAF">فقط روی مرحلهٔ جاری و ضبط. تنها حرکت پیوسته در کل اپ.</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8F8789" dir="ltr">2400ms · loop</span>
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 24px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8F8789" dir="ltr">
+      <span>easing · cubic-bezier(.2, 0, 0, 1)</span>
+      <span>tap feedback · 120ms</span>
+      <span>screen change · 320ms</span>
+      <span>prefers-reduced-motion · off</span>
+      <span style="color: #F2B544">exception · stage intro 3s, once</span>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1620}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const chip = (hex, border) => 'width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0; background: ' + hex + '; border: 1px solid ' + (border || 'rgba(255,255,255,0.08)');
+    const g = (name, items) => ({ name, items: items.map((i) => ({ role: i[0], token: i[1], hex: i[2], chip: chip(i[2]) })) });
+    const groups = [
+      g('صحنه (زمینه)', [['زمینه', 'bg', '#121011'], ['سطح', 'surface', '#1B1819'], ['سطح بالا', 'surface-2', '#242022'], ['خط', 'line', '#2F2A2C']]),
+      g('متن', [['اصلی', 'text-1', '#F2EFEF'], ['ثانوی', 'text-2', '#B5AEAF'], ['کم‌رنگ', 'text-3', '#8F8789']]),
+      g('معنا', [['انجام شده', 'lit', '#F2B544'], ['در جریان', 'lit-dim', '#8A6726'], ['اقدام / اکنون', 'action', '#E31E24'], ['خاموش', 'off', '#4A4446']]),
+      g('کاغذ', [['کاغذ', 'paper', '#F3F1EE'], ['جوهر', 'ink', '#1C1A1B'], ['جوهر ثانوی', 'ink-2', '#5E595B']])
+    ];
+    const sp = [[4, 'فاصلهٔ آیکن و متن'], [8, 'درون یک گروه'], [12, 'میان ردیف‌ها'], [16, 'حاشیهٔ صفحه'], [24, 'میان بخش‌ها'], [32, 'میان بخش‌های بزرگ'], [48, 'سرصفحه']];
+    const space = sp.map((s) => ({ label: s[0] + 'px', use: s[1], bar: 'height: 12px; border-radius: 2px; background: #F2B544; width: ' + (s[0] * 4) + 'px' }));
+    const rd = [[6, 'برچسب'], [10, 'دکمه'], [14, 'کارت'], [20, 'صحنه']];
+    const radii = rd.map((r) => ({ label: r[0] + 'px', use: r[1], box: 'width: 72px; height: 72px; box-sizing: border-box; background: #1B1819; border: 1px solid #4A4446; border-radius: ' + r[0] + 'px' }));
+    return { groups, space, radii };
+  }
+}
+</script>
+</body>
+</html>

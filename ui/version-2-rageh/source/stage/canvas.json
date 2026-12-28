@@ -1,0 +1,91 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Main.dc.html": {
+   "h": 1120,
+   "is_interactive": true,
+   "title": "مهارت‌ها · کارت‌ها (یک در هر ردیف)",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "Keys.dc.html": {
+   "h": 930,
+   "is_interactive": true,
+   "title": "مهارت‌ها · کلیدها (سه در هر ردیف)",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "Lights.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "مهارت‌ها · شش نور (بازطراحی)",
+   "w": 390,
+   "x": 940,
+   "y": 0
+  },
+  "Mic.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "ج · میکروفون در غبار نور",
+   "w": 390,
+   "x": 1410,
+   "y": 0
+  },
+  "Above.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "الف · نگاه از بالا",
+   "w": 390,
+   "x": 1880,
+   "y": 0
+  },
+  "Thinker.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "د · اندیشه روی فرش سرخ",
+   "w": 390,
+   "x": 2350,
+   "y": 0
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-11-18T13:05:00Z",
+  "v": 1
+ },
+ "designSystems": [
+  {
+   "artifact": "https://claude.ai/artifact/DGfXJpsrrRoAvarXDncikC",
+   "copiedAt": "2026-11-18T13:05:00Z",
+   "namespace": "gtek-rageh",
+   "title": "GTEK · رگه",
+   "version": null
+  }
+ ],
+ "launch": {
+  "view": "focused",
+  "file": "Thinker.dc.html"
+ },
+ "notes": {
+  "n1": {
+   "fill": "gray",
+   "size": 24,
+   "text": "«د · اندیشه روی فرش سرخ»: Tweaks › demo = شروع / میانه / کامل. با هر مهارت یک چراغ روشن می‌شود؛ در «کامل» دست از زیر چانه پایین می‌آید و سر بالا.",
+   "w": 300,
+   "x": 2820,
+   "y": 0
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Keys.dc.html",
+  "Lights.dc.html",
+  "Mic.dc.html",
+  "Above.dc.html",
+  "Thinker.dc.html"
+ ],
+ "pages": [],
+ "title": "GTEK · صفحهٔ مهارت‌ها — صحنه"
+}

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<title>مهارت‌ها · خورشید بالا</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#8B8781}a:hover{color:#FAF8F4}
+button{font:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: linear-gradient(180deg, #F4E2D4 0%, #F0E6DC 34%, #EDEAE3 62%); color: #1B1A19; font-family: 'Readex Pro', Vazirmatn, system-ui, sans-serif; font-weight: 300; display: flex; flex-direction: column; padding-top: 48px">
+
+<div style="height: 60px; box-sizing: border-box; padding: 0 28px; display: flex; align-items: baseline; justify-content: space-between">
+<h1 style="margin: 0; font-weight: 400; font-size: 21px; line-height: 1.4">مهارت‌ها</h1>
+<span style="font-size: 13px; color: #55524E">مهندس رحیمی</span>
+</div>
+
+<div style="flex-grow: 1"></div>
+
+<div style="position: relative; height: {{hMast}}px; transition: height 0.5s cubic-bezier(0.6,0,0.2,1); background: #DAD6CE; color: #1B1A19">
+<span aria-hidden="true" style="position: absolute; left: 36px; top: -78px; width: 88px; height: 88px; border-radius: 50%; background: #D8261C; box-shadow: 0 0 0 10px rgba(232,52,28,0.07), 0 0 70px 26px rgba(232,52,28,0.16)"></span>
+<svg width="390" height="16" viewBox="0 0 390 16" aria-hidden="true" style="position: absolute; left: 0; top: -12px"><path d="{{mastW}}" style="fill: #FAF8F4"></path><path d="{{mastC}}" style="fill: #DAD6CE"></path></svg>
+<div style="height: 100%; overflow: hidden; position: relative">
+<button type="button" onClick="{{tMast}}" style="width: 100%; height: 72px; box-sizing: border-box; padding: 0 28px; display: flex; align-items: center; gap: 14px; color: inherit; text-align: right">
+<span style="font-size: 17px; font-weight: 400">تسلط</span>
+</button>
+<div style="height: 116px; box-sizing: border-box; padding: 0 78px 0 28px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start">
+<p style="margin: 0; font-size: 14px; line-height: 1.9">همهٔ مراحل تأیید شده است.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.9; color: #55524E">آمادهٔ صحنه‌اید.</p>
+</div>
+</div>
+</div>
+
+<div style="position: relative; height: {{hVoice}}px; transition: height 0.5s cubic-bezier(0.6,0,0.2,1); background: #A8A49D; color: #1B1A19">
+<svg width="390" height="16" viewBox="0 0 390 16" aria-hidden="true" style="position: absolute; left: 0; top: -12px"><path d="{{voiceW}}" style="fill: #FAF8F4"></path><path d="{{voiceC}}" style="fill: #A8A49D"></path></svg>
+<div style="height: 100%; overflow: hidden; position: relative">
+<button type="button" onClick="{{tVoice}}" style="width: 100%; height: 72px; box-sizing: border-box; padding: 0 28px; display: flex; align-items: center; gap: 14px; color: inherit; text-align: right">
+<span style="display: flex; flex-direction: column">
+<span style="font-size: 17px; font-weight: 400">صدا</span>
+</span>
+</button>
+<div style="height: 116px; box-sizing: border-box; padding: 0 78px 0 28px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<p style="margin: 0; font-size: 14px; line-height: 1.9">صدای شما تأیید شده است.</p>
+<button type="button" style="height: 44px; padding: 0 22px; border-radius: 22px; background: #1B1A19; color: #FAF8F4; font-size: 14px; font-weight: 400">مرور</button>
+</div>
+</div>
+</div>
+
+<div style="position: relative; height: {{hBody}}px; transition: height 0.5s cubic-bezier(0.6,0,0.2,1); background: #A8A49D; color: #1B1A19">
+<svg width="390" height="16" viewBox="0 0 390 16" aria-hidden="true" style="position: absolute; left: 0; top: -12px"><path d="{{bodyW}}" style="fill: #FAF8F4"></path><path d="{{bodyC}}" style="fill: #A8A49D"></path></svg>
+<div style="height: 100%; overflow: hidden; position: relative">
+<button type="button" onClick="{{tBody}}" style="width: 100%; height: 72px; box-sizing: border-box; padding: 0 28px; display: flex; align-items: center; gap: 14px; color: inherit; text-align: right">
+<span style="display: flex; flex-direction: column">
+<span style="font-size: 17px; font-weight: 400">حضور</span>
+</span>
+</button>
+<div style="height: 116px; box-sizing: border-box; padding: 0 78px 0 28px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<p style="margin: 0; font-size: 14px; line-height: 1.9">حضور شما تأیید شده است.</p>
+<button type="button" style="height: 44px; padding: 0 22px; border-radius: 22px; background: #1B1A19; color: #FAF8F4; font-size: 14px; font-weight: 400">مرور</button>
+</div>
+</div>
+</div>
+
+<div style="position: relative; height: {{hSlide}}px; transition: height 0.5s cubic-bezier(0.6,0,0.2,1); background: #A8A49D; color: #1B1A19">
+<svg width="390" height="16" viewBox="0 0 390 16" aria-hidden="true" style="position: absolute; left: 0; top: -12px"><path d="{{slideW}}" style="fill: #FAF8F4"></path><path d="{{slideC}}" style="fill: #A8A49D"></path></svg>
+<div style="height: 100%; overflow: hidden; position: relative">
+<button type="button" onClick="{{tSlide}}" style="width: 100%; height: 72px; box-sizing: border-box; padding: 0 28px; display: flex; align-items: center; gap: 14px; color: inherit; text-align: right">
+<span style="display: flex; flex-direction: column">
+<span style="font-size: 17px; font-weight: 400">پرده</span>
+</span>
+</button>
+<div style="height: 116px; box-sizing: border-box; padding: 0 78px 0 28px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<p style="margin: 0; font-size: 14px; line-height: 1.9">پردهٔ شما تأیید شده است.</p>
+<button type="button" style="height: 44px; padding: 0 22px; border-radius: 22px; background: #1B1A19; color: #FAF8F4; font-size: 14px; font-weight: 400">مرور</button>
+</div>
+</div>
+</div>
+
+<div style="position: relative; height: {{hNarr}}px; transition: height 0.5s cubic-bezier(0.6,0,0.2,1); background: #5E5B57; color: #FAF8F4">
+<svg width="390" height="16" viewBox="0 0 390 16" aria-hidden="true" style="position: absolute; left: 0; top: -12px"><path d="{{narrW}}" style="fill: #FAF8F4"></path><path d="{{narrC}}" style="fill: #5E5B57"></path></svg>
+<div style="height: 100%; overflow: hidden; position: relative">
+<button type="button" onClick="{{tNarr}}" style="width: 100%; height: 72px; box-sizing: border-box; padding: 0 28px; display: flex; align-items: center; gap: 14px; color: inherit; text-align: right">
+<span style="display: flex; flex-direction: column">
+<span style="font-size: 17px; font-weight: 400">روایت</span>
+</span>
+</button>
+<div style="height: 116px; box-sizing: border-box; padding: 0 78px 0 28px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<p style="margin: 0; font-size: 14px; line-height: 1.9">روایت نهایی شما تأیید شده است.</p>
+<button type="button" style="height: 44px; padding: 0 22px; border-radius: 22px; background: #FAF8F4; color: #1B1A19; font-size: 14px; font-weight: 400">مرور</button>
+</div>
+</div>
+</div>
+
+<div style="position: relative; height: {{hIdea}}px; transition: height 0.5s cubic-bezier(0.6,0,0.2,1); background: #2B2A29; color: #FAF8F4; box-sizing: border-box; padding-bottom: 108px">
+<svg width="390" height="16" viewBox="0 0 390 16" aria-hidden="true" style="position: absolute; left: 0; top: -12px"><path d="{{ideaW}}" style="fill: #FAF8F4"></path><path d="{{ideaC}}" style="fill: #2B2A29"></path></svg>
+<div style="height: 100%; overflow: hidden; position: relative">
+<button type="button" onClick="{{tIdea}}" style="width: 100%; height: 72px; box-sizing: border-box; padding: 0 28px; display: flex; align-items: center; gap: 14px; color: inherit; text-align: right">
+<span style="display: flex; flex-direction: column">
+<span style="font-size: 17px; font-weight: 400">ایده</span>
+</span>
+</button>
+<div style="height: 116px; box-sizing: border-box; padding: 0 78px 0 28px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<p style="margin: 0; font-size: 14px; line-height: 1.9">ایدهٔ شما تأیید شده است.</p>
+<button type="button" style="height: 44px; padding: 0 22px; border-radius: 22px; background: #FAF8F4; color: #1B1A19; font-size: 14px; font-weight: 400">مرور</button>
+</div>
+</div>
+</div>
+
+<svg width="390" height="844" aria-hidden="true" style="position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0.22">
+<defs><filter id="gtekGrain3" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="11"></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.23  0 0 0 0 0.2  5 0 0 0 -3"></feColorMatrix></filter></defs>
+<rect width="390" height="844" style="fill: transparent; filter: url(#gtekGrain3)"></rect>
+</svg>
+
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; background: radial-gradient(circle at 80px 210px, rgba(255,120,70,0.75) 0px, rgba(255,120,70,0.35) 150px, rgba(255,120,70,0.12) 330px, rgba(255,120,70,0) 560px)"></div>
+<nav aria-label="بخش‌های اپ" style="position: absolute; left: 14px; right: 14px; bottom: 18px; height: 80px; box-sizing: border-box; padding: 0 6px; border-radius: 28px; background: linear-gradient(180deg, #2A2928 0%, #1B1A19 55%, #161514 100%); box-shadow: inset 0 1px 0 rgba(250,248,244,0.14), inset 0 -1px 0 rgba(0,0,0,0.5), 0 2px 3px rgba(20,19,19,0.35), 0 16px 34px -8px rgba(20,19,19,0.6); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center">
+
+<a href="#" aria-current="page" style="height: 68px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #FAF8F4; font-size: 11.5px; font-weight: 400">
+<svg viewBox="0 0 56 56" width="40" height="40" aria-hidden="true">
+<circle cx="28" cy="10" r="3" style="fill: none; stroke: #E8341C; stroke-width: 1.6"></circle>
+<circle cx="39" cy="21" r="3" style="fill: none; stroke: #E8341C; stroke-width: 1.6"></circle>
+<circle cx="28" cy="21" r="3" style="fill: none; stroke: #E8341C; stroke-width: 1.6"></circle>
+<circle cx="17" cy="21" r="3" style="fill: none; stroke: #E8341C; stroke-width: 1.6"></circle>
+<circle cx="28" cy="32" r="3.8" style="fill: #E8341C"></circle>
+<circle cx="28" cy="43" r="3.8" style="fill: #E8341C"></circle>
+</svg>مهارت‌ها</a>
+
+<a href="#" style="height: 68px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; font-size: 11.5px; font-weight: 300">
+<svg viewBox="0 0 56 56" width="40" height="40" aria-hidden="true">
+<circle cx="40" cy="12" r="3" style="fill: currentColor"></circle>
+<circle cx="28" cy="12" r="2.4" style="fill: none; stroke: currentColor; stroke-width: 1.5"></circle>
+<circle cx="16" cy="12" r="2.4" style="fill: none; stroke: currentColor; stroke-width: 1.5"></circle>
+<circle cx="28" cy="35" r="12" style="fill: none; stroke: currentColor; stroke-width: 1.8"></circle>
+</svg>صحنه</a>
+
+<a href="#" style="height: 68px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; font-size: 11.5px; font-weight: 300">
+<svg viewBox="0 0 56 56" width="40" height="40" aria-hidden="true">
+<circle cx="13.75" cy="18.5" r="2.2" style="fill: none; stroke: currentColor; stroke-width: 1.4"></circle>
+<circle cx="23.25" cy="18.5" r="2.2" style="fill: none; stroke: currentColor; stroke-width: 1.4"></circle>
+<circle cx="32.75" cy="18.5" r="2.2" style="fill: none; stroke: currentColor; stroke-width: 1.4"></circle>
+<circle cx="42.25" cy="18.5" r="2.2" style="fill: none; stroke: currentColor; stroke-width: 1.4"></circle>
+<circle cx="13.75" cy="28" r="2.8" style="fill: currentColor"></circle>
+<circle cx="23.25" cy="28" r="2.8" style="fill: currentColor"></circle>
+<circle cx="32.75" cy="28" r="2.8" style="fill: currentColor"></circle>
+<circle cx="42.25" cy="28" r="2.8" style="fill: currentColor"></circle>
+<circle cx="13.75" cy="37.5" r="2.8" style="fill: currentColor"></circle>
+<circle cx="23.25" cy="37.5" r="2.8" style="fill: currentColor"></circle>
+<circle cx="32.75" cy="37.5" r="2.8" style="fill: currentColor"></circle>
+<circle cx="42.25" cy="37.5" r="2.8" style="fill: currentColor"></circle>
+</svg>آرشیو</a>
+
+<a href="#" style="height: 68px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; font-size: 11.5px; font-weight: 300">
+<svg viewBox="0 0 56 56" width="40" height="40" aria-hidden="true">
+<circle cx="28" cy="28" r="5" style="fill: currentColor"></circle>
+<circle cx="28" cy="28" r="11.5" style="fill: none; stroke: currentColor; stroke-width: 1.8"></circle>
+</svg>نمایه</a>
+</nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+var self = this;
+var open = this.state && this.state.open !== undefined ? this.state.open : 'mast';
+function tear(seed, off) {
+var s = seed, r = function () { s = (s * 16807) % 2147483647; return s / 2147483647; };
+var amp = 8, y = amp / 2, d = 'M0,' + (y + off).toFixed(1), x = 0;
+while (x < 390) {
+x = Math.min(390, x + 4.5 + r() * 3);
+y = Math.max(0, Math.min(amp, y + (r() - 0.5) * amp * 0.7));
+d += ' L' + x.toFixed(1) + ',' + (y + off).toFixed(1);
+}
+return d + ' L390,16 L0,16 Z';
+}
+var h = function (k) { return open === k ? 188 : 72; };
+var t = function (k) { return function () { self.setState({ open: open === k ? null : k }); }; };
+return {
+hMast: h('mast'), hVoice: h('voice'), hBody: h('body'), hSlide: h('slide'), hNarr: h('narr'), hIdea: h('idea') + 108,
+tMast: t('mast'), tVoice: t('voice'), tBody: t('body'), tSlide: t('slide'), tNarr: t('narr'), tIdea: t('idea'),
+mastW: tear(41, 0), mastC: tear(41, 4),
+voiceW: tear(97, 0), voiceC: tear(97, 4),
+bodyW: tear(57, 0), bodyC: tear(57, 4),
+slideW: tear(31, 0), slideC: tear(31, 4),
+narrW: tear(12, 0), narrC: tear(12, 4),
+ideaW: tear(88, 0), ideaC: tear(88, 4)
+};
+}
+}
+</script>
+</body>
+</html>
